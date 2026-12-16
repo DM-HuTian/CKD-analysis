@@ -20,7 +20,20 @@ install.packages(setdiff(cr$Package, rownames(installed.packages())))
 for (i in which(have(cr$Package) != cr$Version | is.na(have(cr$Package))))
   remotes::install_version(cr$Package[i], cr$Version[i], repos = "https://cloud.r-project.org", upgrade = "never", dependencies = FALSE)
 for (i in which(p$source == "runiverse")) install.packages(p$Package[i], repos = c(p$github[i], cran))
-for (i in which(p$source == "github")) remotes::install_github(p$github[i], upgrade = "never", dependencies = TRUE)
+# GitHub packages at the recorded commit, from the source archive of that commit. remotes::install_github would call
+# the GitHub API, whose anonymous limit (60 requests per hour) is often used up on shared servers. Dependencies were
+# recorded and installed above; any that are missing come from CRAN or Bioconductor.
+for (i in which(p$source == "github")) {
+  repo <- sub("@.*$", "", p$github[i]); ref <- sub("^.*@", "", p$github[i])
+  tgz <- tempfile(fileext = ".tar.gz"); dir <- tempfile()
+  download.file(sprintf("https://github.com/%s/archive/%s.tar.gz", repo, ref), tgz, mode = "wb")
+  untar(tgz, exdir = dir); src <- list.dirs(dir, recursive = FALSE)[1]
+  d <- read.dcf(file.path(src, "DESCRIPTION"), fields = c("Depends", "Imports", "LinkingTo"))
+  dep <- unlist(strsplit(gsub("\\([^)]*\\)", "", paste(d[!is.na(d)], collapse = ",")), "[,[:space:]]+"))
+  dep <- setdiff(dep[nzchar(dep)], c("R", rownames(installed.packages())))
+  if (length(dep)) BiocManager::install(dep, ask = FALSE, update = FALSE, version = "3.21")
+  install.packages(src, repos = NULL, type = "source")
+}
 # msigdbr >= 10 keeps the collections other than Hallmark in msigdbdf (r-universe); install it if it is not listed
 if ("msigdbr" %in% p$Package && !requireNamespace("msigdbdf", quietly = TRUE))
   install.packages("msigdbdf", repos = c("https://igordot.r-universe.dev", cran))

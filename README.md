@@ -74,8 +74,8 @@ source("workflow/run_scatac.R")              # loads the scRNA-seq and scATAC-se
 run_from("2_qc.R")                           # scRNA-seq steps 2-15
 run_atac_from("2_qc.R")                      # scATAC-seq steps 2-7
 run_step("integration/1_figure5.R")
-run_step("figures/figure1.R")                # ... figure2-5.R, supplementary_figures.R
-run_step("tables/supplementary_tables.R"); run_step("tables/source_data.R")
+run_step("figures/figure1.R")                # ... figure2-5.R, supp_figure1-9.R, supp_note1-3.R (with Source Data)
+run_step("tables/supp_table1.R")             # ... supp_table2-13.R, supp_note1-3_data.R
 run_step("8_gsea.R", panels_only = TRUE)     # redraw one step's panels from its saved tables
 ```
 
@@ -107,7 +107,7 @@ Sample-ID column swaps the two; see `docs/data_organization.md`).
 
 Donors appear only as HIGH1–HIGH6 and LOW1–LOW7. Identifiers, birth dates and examination dates stay in
 `hiac-data/metadata/` and `hiac-data/raw/`. `tools/check_sensitive.py` runs before every commit and can scan the whole
-history (`--history`); the table scripts check their output against `metadata/sensitive_ids.txt`. Details:
+history (`--history`); the figure and table scripts check every workbook against `metadata/sensitive_ids.txt`. Details:
 [`docs/data_protection.md`](docs/data_protection.md).
 
 ## Publishing

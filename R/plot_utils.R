@@ -109,3 +109,22 @@ assemble_figure <- function(cfg, name, ..., width = 183) {
   message(sprintf("%s: %d x %d mm -> %s", name, width, round(h), save_figure(cfg, fig, name, width, h)))
   invisible(fig)
 }
+
+# Source Data workbook of one figure (Figure1, SuppFig3, SuppNote2): one sheet per panel of that figure (Fig1*, FigS3*,
+# NoteS2*), from the data that save_panel() wrote to results/source_data; checked for identifiers before it is written.
+write_source_data <- function(cfg, name) {
+  d <- file.path(cfg$data_root, cfg$layout$source_data)
+  f <- list.files(d, "\\.csv(\\.gz)?$", full.names = TRUE)
+  panel <- sub("\\.csv(\\.gz)?$", "", basename(f))
+  fig <- ifelse(grepl("^Fig[0-9]", panel), sub("^Fig([0-9]+).*", "Figure\\1", panel),
+         ifelse(grepl("^FigS", panel), sub("^FigS([0-9]+).*", "SuppFig\\1", panel), sub("^NoteS([0-9]+).*", "SuppNote\\1", panel)))
+  i <- which(fig == name); if (!length(i)) stop("no source data for ", name, " in ", d)
+  i <- i[order(panel[i])]
+  sheets <- setNames(lapply(f[i], function(x) read.csv(if (grepl("gz$", x)) gzfile(x) else x, check.names = FALSE)), panel[i])
+  check_no_ids(cfg, sheets)
+  title <- sprintf("Source data, %s", sub("^Figure", "Figure ", sub("^SuppFig", "Supplementary Figure ", sub("^SuppNote", "Supplementary Note ", name))))
+  w <- write_workbook(file.path(d, "workbooks", paste0("SourceData_", name, ".xlsx")), sheets,
+                      paste0("Data plotted in panel ", sub("^(Fig|FigS|NoteS)[0-9]+", "", panel[i])), title)
+  message(sprintf("%s: %d panels -> %s", name, length(i), basename(w)))
+  invisible(w)
+}

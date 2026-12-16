@@ -4,7 +4,7 @@ Reference version: manuscript v9 (5 main figures, Table 1, 9 supplementary figur
 3 supplementary notes), plus the clinical items added after v9. Every item below is produced by the workflow
 (`workflow/run_all.R`) unless marked **legacy** (still produced by a script in `legacy/`). Panels are drawn by the
 analysis step named here and assembled by `scripts/figures/`; the data behind every panel are written next to it and
-collected into one Source Data workbook per figure by `scripts/tables/source_data.R`. Agreement with the v9 values is
+collected into one Source Data workbook per figure by the script that assembles the figure. Agreement with the v9 values is
 printed by each step and summarised in the project notes.
 
 ## Main figures and table
@@ -32,11 +32,12 @@ printed by each step and summarised in the project notes.
 | S8 | Coverage tracks by donor | a, b `scatac/7_coverage.R` |
 | S9 | Senescence and differentiation markers; BACH2 per donor; age-associated genes; MIF | a, b, d `scrna/7_pseudobulk_de.R`; c `scrna/11_cell_models.R` |
 
-All assembled by `figures/supplementary_figures.R` (`SuppFig1`–`SuppFig9`).
+Each assembled, with its Source Data workbook, by its own script: `figures/supp_figure1.R` … `supp_figure9.R`
+(`SuppFig1`–`SuppFig9`).
 
 ## Supplementary tables
 
-Compiled by `tables/supplementary_tables.R` into `results/tables/supplementary/SuppTable1`–`13.xlsx`.
+One script per table, `tables/supp_table1.R` … `supp_table13.R`, writing `results/tables/supplementary/SuppTable1`–`13.xlsx`.
 
 | Item | Content | Step |
 |---|---|---|
@@ -58,9 +59,9 @@ Compiled by `tables/supplementary_tables.R` into `results/tables/supplementary/S
 
 | Item | Content | Step | Figure and data |
 |---|---|---|---|
-| Note 1 | Transcriptomic ageing clocks could not be calibrated | `scrna/13_clock_check.R` (Ping 2026 cell-type clocks as in v9 `F3_rerun_clock.R`; scImmuAging lineage clocks as in v9 `run_scImmuAging.R`) | `SuppNote1` figure and workbook |
-| Note 2 | In silico perturbation found no TF driver of the CD8 programme | `scrna/15_celloracle.R` + `.py` (from v9 `V5_clean_perturb.py`, `legacy/singcell_celloracle_v9/`; CellOracle promoter base GRN, not the scATAC data) | `SuppNote2` |
-| Note 3 | Ranking metric and depth covariate in gene-set enrichment | `scrna/14_ranking_depth.R` (design of v9 `F3_figure_v12.R`) | `SuppNote3` |
+| Note 1 | Transcriptomic ageing clocks could not be calibrated | `scrna/13_clock_check.R` (Ping 2026 cell-type clocks as in v9 `F3_rerun_clock.R`; scImmuAging lineage clocks as in v9 `run_scImmuAging.R`) | `figures/supp_note1.R`; `tables/supp_note1_data.R` |
+| Note 2 | In silico perturbation found no TF driver of the CD8 programme | `scrna/15_celloracle.R` + `.py` (from v9 `V5_clean_perturb.py`, `legacy/singcell_celloracle_v9/`; CellOracle promoter base GRN, not the scATAC data) | `figures/supp_note2.R`; `tables/supp_note2_data.R` |
+| Note 3 | Ranking metric and depth covariate in gene-set enrichment | `scrna/14_ranking_depth.R` (design of v9 `F3_figure_v12.R`) | `figures/supp_note3.R`; `tables/supp_note3_data.R` |
 
 ## Items added after v9
 

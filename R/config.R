@@ -87,3 +87,17 @@ check_no_ids <- function(cfg, tables) {
   }
   invisible(TRUE)
 }
+
+# A result table of a step, below results/: read_result(cfg, "scrna", "6_composition", "subset_scan.csv"); also .csv.gz
+read_result <- function(cfg, ...) {
+  f <- file.path(cfg$data_root, cfg$layout$results, ...)
+  read.csv(if (grepl("gz$", f)) gzfile(f) else f, check.names = FALSE)
+}
+
+# One supplementary workbook (scripts/tables): identifier check, then results/tables/supplementary/<name>.xlsx
+write_supp_workbook <- function(cfg, name, title, sheets, about) {
+  check_no_ids(cfg, sheets)
+  f <- write_workbook(file.path(cfg$data_root, cfg$layout$tables, "supplementary", paste0(name, ".xlsx")), sheets, about, title)
+  cat(sprintf("%-12s %s sheets, %s rows -> %s\n", name, length(sheets), format(sum(sapply(sheets, nrow)), big.mark = ","), basename(f)))
+  invisible(f)
+}

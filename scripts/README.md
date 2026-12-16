@@ -44,12 +44,13 @@ last. How to run them: [`workflow/README.md`](../workflow/README.md).
 | Script | Does | Output |
 |---|---|---|
 | `integration/1_figure5.R` | Regulator evidence in three layers, monocyte–CD8 signalling, donor features, partial correlations | Fig. 5a–e; ST13 |
-| `figures/figure1.R` … `figure5.R` | Assemble the main figures from the saved panels | `results/figures/main/Figure1–5.{pdf,png}` |
-| `figures/supplementary_figures.R` | Assemble Supplementary Figures 1–9 and the figures of Supplementary Notes 1–3 | `results/figures/supplementary/` |
-| `tables/supplementary_tables.R` | Compile Supplementary Tables 1–13 and the data of Supplementary Notes 1–3 | `results/tables/supplementary/*.xlsx` |
-| `tables/source_data.R` | One Source Data workbook per figure, one sheet per panel | `results/source_data/workbooks/*.xlsx` |
+| `figures/figure1.R` … `figure5.R` | One script per main figure: assembles it from the saved panels and writes its Source Data workbook (one sheet per panel) | `results/figures/main/Figure1–5.{pdf,png}`; `results/source_data/workbooks/` |
+| `figures/supp_figure1.R` … `supp_figure9.R` | The same for Supplementary Figures 1–9 | `results/figures/supplementary/SuppFig1–9.{pdf,png}`; `results/source_data/workbooks/` |
+| `figures/supp_note1.R` … `supp_note3.R` | The same for the figures of Supplementary Notes 1–3 | `results/figures/supplementary/SuppNote1–3.{pdf,png}`; `results/source_data/workbooks/` |
+| `tables/supp_table1.R` … `supp_table13.R` | One script per Supplementary Table: collects the result tables of the steps into one workbook | `results/tables/supplementary/SuppTable1–13.xlsx` |
+| `tables/supp_note1_data.R` … `supp_note3_data.R` | The same for the data of Supplementary Notes 1–3 | `results/tables/supplementary/SuppNote1–3.xlsx` |
 
-Both table scripts stop if any value matches an identifier in `metadata/sensitive_ids.txt`.
+Every workbook is checked against `metadata/sensitive_ids.txt` before it is written; the script stops at a match.
 
 ## Clinical (`clinical/`)
 

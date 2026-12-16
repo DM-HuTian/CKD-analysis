@@ -26,8 +26,10 @@ From: rocker/r-ver:4.5.1
 %post
     set -e
     export DEBIAN_FRONTEND=noninteractive
-    # apt runs as root throughout: an unprivileged build (apptainer --fakeroot --ignore-subuid) maps only root, so
-    # apt cannot switch to its _apt user. Removed again after the system libraries are installed.
+    # An unprivileged build (apptainer --fakeroot --ignore-subuid) maps only root: apt cannot switch to its _apt user
+    # (so apt runs as root; the setting is removed after the system libraries), and tar cannot restore the owners
+    # recorded in archives (R source packages; the HDF5 sources bundled in Rhdf5lib), so it does not try.
+    export TAR_OPTIONS=--no-same-owner
     echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/00sandbox
     apt-get update
     apt-get install -y --no-install-recommends \
@@ -39,8 +41,12 @@ From: rocker/r-ver:4.5.1
         fonts-dejavu fonts-liberation
     rm -rf /var/lib/apt/lists/* /etc/apt/apt.conf.d/00sandbox
 
-    # R packages at the versions recorded on the analysis computer
-    Rscript /opt/hiac/install_r_packages.R /opt/hiac/r-packages.tsv /opt/hiac/r-packages-installed.tsv
+    # R packages at the versions recorded on the analysis computer. RcppArmadillo is used only at compile time, so it
+    # is not recorded and comes from the CRAN snapshot; its Armadillo 15 headers need C++14, whereas chromVAR and
+    # motifmatchr request C++11. Packages that request C++11 are therefore compiled as C++17 (the R 4.5 default).
+    # This applies to the build only (R_MAKEVARS_USER is not set at run time).
+    printf 'CXX11STD = -std=gnu++17\n' > /opt/hiac/Makevars
+    R_MAKEVARS_USER=/opt/hiac/Makevars Rscript /opt/hiac/install_r_packages.R /opt/hiac/r-packages.tsv /opt/hiac/r-packages-installed.tsv
 
     # Python 3.10 with CellOracle (micromamba only provides the interpreter; packages come from envs/celloracle.txt)
     curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /usr/local bin/micromamba

@@ -49,6 +49,7 @@ raw/
 *.csv
 *.tsv
 !config/samples.template.tsv
+!containers/r-packages.tsv
 
 # --- containers are distributed with their checksum, not through Git ---
 *.sif

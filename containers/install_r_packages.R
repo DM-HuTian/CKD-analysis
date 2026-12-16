@@ -21,6 +21,9 @@ for (i in which(have(cr$Package) != cr$Version | is.na(have(cr$Package))))
   remotes::install_version(cr$Package[i], cr$Version[i], repos = "https://cloud.r-project.org", upgrade = "never", dependencies = FALSE)
 for (i in which(p$source == "runiverse")) install.packages(p$Package[i], repos = c(p$github[i], cran))
 for (i in which(p$source == "github")) remotes::install_github(p$github[i], upgrade = "never", dependencies = TRUE)
+# msigdbr >= 10 keeps the collections other than Hallmark in msigdbdf (r-universe); install it if it is not listed
+if ("msigdbr" %in% p$Package && !requireNamespace("msigdbdf", quietly = TRUE))
+  install.packages("msigdbdf", repos = c("https://igordot.r-universe.dev", cran))
 
 p$installed <- have(p$Package)
 write.table(p, out, sep = "\t", quote = FALSE, row.names = FALSE)

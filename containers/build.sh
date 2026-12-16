@@ -10,7 +10,8 @@ SING=${SINGULARITY:-singularity}
 FLAGS=${BUILD_FLAGS---fakeroot}
 [ -f containers/r-packages.tsv ] || { echo "containers/r-packages.tsv missing: run Rscript tools/record_r_packages.R first"; exit 1; }
 $SING --version
-$SING build $FLAGS containers/hiac.sif containers/hiac.def
+# Build without the test, then test the saved image, so that an image that fails its test is kept for diagnosis
+$SING build --notest $FLAGS containers/hiac.sif containers/hiac.def
 $SING test containers/hiac.sif
 sha256sum containers/hiac.sif | sed 's#containers/##' > containers/SHA256SUMS
 {

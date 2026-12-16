@@ -25,6 +25,9 @@ From: rocker/r-ver:4.5.1
     # The image is read-only at run time: numba (used by CellOracle through numpy_groupies) and matplotlib keep their
     # caches in a writable temporary folder instead of next to the installed packages.
     export NUMBA_CACHE_DIR=${TMPDIR:-/tmp}/numba_cache MPLCONFIGDIR=${TMPDIR:-/tmp}/matplotlib
+    # Tools write caches and settings below the home folder (genomepy, gimmemotifs, ExperimentHub). Where the home
+    # folder is not writable (not bound, or /root in the image during the build test), a temporary one is used.
+    if [ ! -w "${HOME:-/nonexistent}" ]; then export HOME=${TMPDIR:-/tmp}/hiac_home; mkdir -p "$HOME"; fi
 
 %post
     set -e

@@ -4,7 +4,8 @@ From: rocker/r-ver:4.5.1
 # Analysis environment for hiac-analysis (Singularity 3.11.3).
 # R 4.5.1 with the packages in r-packages.tsv (exact versions; Bioconductor 3.21) and a Python 3.10 environment with
 # CellOracle for scripts/scrna/15_celloracle.py. Code and data are not in the image: bind the project folder at run time.
-# Build:  singularity build --fakeroot hiac.sif containers/hiac.def   (from the repository folder; see containers/README.md)
+# Build:  sh containers/build.sh   (from the repository folder; Singularity 3.11.3, or Apptainer where Singularity is
+#         not installed; see containers/README.md)
 
 %labels
     Project HIAC
@@ -25,6 +26,9 @@ From: rocker/r-ver:4.5.1
 %post
     set -e
     export DEBIAN_FRONTEND=noninteractive
+    # apt runs as root throughout: an unprivileged build (apptainer --fakeroot --ignore-subuid) maps only root, so
+    # apt cannot switch to its _apt user. Removed again after the system libraries are installed.
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/00sandbox
     apt-get update
     apt-get install -y --no-install-recommends \
         build-essential gfortran cmake pkg-config git curl ca-certificates bzip2 \
@@ -33,7 +37,7 @@ From: rocker/r-ver:4.5.1
         libpng-dev libjpeg-dev libtiff-dev libfreetype6-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev \
         libcairo2-dev libxt-dev libmagick++-dev libudunits2-dev libgeos-dev \
         fonts-dejavu fonts-liberation
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* /etc/apt/apt.conf.d/00sandbox
 
     # R packages at the versions recorded on the analysis computer
     Rscript /opt/hiac/install_r_packages.R /opt/hiac/r-packages.tsv /opt/hiac/r-packages-installed.tsv

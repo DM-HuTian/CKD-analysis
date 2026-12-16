@@ -9,6 +9,7 @@ Analysis environment as a Singularity image (version 3.11.3).
 | `install_r_packages.R` | Installs `r-packages.tsv` at those versions during the build (Bioconductor 3.21, CRAN snapshot, r-universe, GitHub) |
 | `build.sh` | Builds `hiac.sif`, runs its tests and writes `SHA256SUMS` |
 | `SHA256SUMS` | Checksum of the compiled image (the image itself is distributed separately, not through Git) |
+| `build-info.txt` | Builder, version, flags, commit and image size of that build |
 
 The image holds the software only. Code and data stay outside and are bound at run time, so the image does not need
 to be rebuilt when the code changes.
@@ -21,8 +22,21 @@ On a Linux machine with Singularity 3.11.3 and network access, from the reposito
 sh containers/build.sh        # singularity build --fakeroot containers/hiac.sif containers/hiac.def, test, checksum
 ```
 
-Without `--fakeroot` rights, build as root (`sudo singularity build ...`) or on a machine where you have them and copy
-the image. The build compiles Bioconductor packages from source and takes a few hours. Afterwards
+Without `--fakeroot` rights, build as root (`BUILD_FLAGS="" sudo sh containers/build.sh`) or on a machine where you
+have them and copy the image.
+
+Where Singularity is not installed but user namespaces are allowed (for example a JupyterHub server without
+`newuidmap`), build with Apptainer, the successor of Singularity, in a conda environment; its SIF images run under
+Singularity 3.11.3:
+
+```bash
+mamba create -y -p /tmp/apptainer -c conda-forge apptainer squashfs-tools
+export PATH=/tmp/apptainer/bin:$PATH APPTAINER_TMPDIR=/tmp/apptmp APPTAINER_CACHEDIR=/tmp/appcache
+mkdir -p $APPTAINER_TMPDIR $APPTAINER_CACHEDIR
+SINGULARITY=apptainer BUILD_FLAGS="--fakeroot --ignore-subuid" sh containers/build.sh
+```
+
+`containers/build-info.txt` records the builder and its version, the flags, the commit and the image size. The build compiles Bioconductor packages from source and takes a few hours. Afterwards
 `r-packages-installed.tsv` inside the image (`/opt/hiac/`) lists the installed version of every package next to the
 recorded one; the build stops if a package cannot be installed.
 

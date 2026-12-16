@@ -110,6 +110,13 @@ Donors appear only as HIGH1–HIGH6 and LOW1–LOW7. Identifiers, birth dates an
 history (`--history`); the table scripts check their output against `metadata/sensitive_ids.txt`. Details:
 [`docs/data_protection.md`](docs/data_protection.md).
 
+## Publishing
+
+The repository is published from the branch `github`, which holds the same files as `main` without its development
+history (an early commit on `main` contained participant birth dates, removed in a later commit). After committing on
+`main`: `sh tools/sync_github_branch.sh` (checks the files for identifiers, adds one commit to `github`), then
+`git push origin github:main`.
+
 ## Legacy scripts
 
 `legacy/` is a read-only snapshot of the scripts that produced manuscript v9 and the clinical analyses, copied unchanged

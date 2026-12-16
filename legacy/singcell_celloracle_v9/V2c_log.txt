@@ -1,0 +1,50 @@
+
+>>> V2c GRN 边置换检验 <<<
+    3529 细胞 x 3016 基因
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.04s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.04s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.83s/it, cluster=CD8_naive]
+    读数细胞（naive）893 / 3529
+    系数矩阵属性：coef_matrix_per_cluster
+    cluster 2 个，矩阵 (3016, 3016)
+
+    真实 BACH2 KO score = -0.00027491
+    打乱 axis=0 后 score = +0.00043634  （变化 7.1e-04）
+    打乱 axis=1 后 score = -0.00027491  （变化 0.0e+00）
+    -> 用 axis=0（行 = 调控者→靶）做置换
+      BACH2 置换 50/200
+      BACH2 置换 100/200
+      BACH2 置换 150/200
+      BACH2 置换 200/200
+
+  BACH2  真实 -0.00027491 | 置换 |score| 中位 0.00019816 最大 0.00245173 | P = 0.4229 | 同号比例 0.44
+      LEF1 置换 50/200
+      LEF1 置换 100/200
+      LEF1 置换 150/200
+      LEF1 置换 200/200
+
+  LEF1   真实 +0.00075465 | 置换 |score| 中位 0.00004688 最大 0.01543478 | P = 0.0896 | 同号比例 0.50
+      ZEB1 置换 50/200
+      ZEB1 置换 100/200
+      ZEB1 置换 150/200
+      ZEB1 置换 200/200
+
+  ZEB1   真实 +0.00402566 | 置换 |score| 中位 0.00094565 最大 0.01015203 | P = 0.0896 | 同号比例 0.67
+
+========================================================================
+判读（跑前定好的）
+========================================================================
+  置换 P 的下限 = 1/(1+200) = 0.0050
+
+  LEF1  (检验有没有判别力) P = 0.0896  -> **没有**
+  BACH2                    P = 0.4229  -> **不特异**
+  ZEB1  (V2b 里超过 BACH2 的对照) P = 0.0896
+
+  >>> LEF1 也不过：这台检验没有判别力，整个置换结果不可用，按 V2b 的结论收尾。
+
+写入 /home/rstudio/brain/HIAC_v2_output/REBUILD/V2_celloracle/V2c_permutation.csv

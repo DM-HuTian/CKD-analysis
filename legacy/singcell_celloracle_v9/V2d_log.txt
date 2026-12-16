@@ -1,0 +1,25 @@
+
+>>> V2d 重复拟合 GRN，看 BACH2 效应的分布 <<<
+    3529 细胞 x 3016 基因
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+    naive 读数细胞 893；BACH2 过表达用值（99 分位）= 0.8462
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.32s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.32s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.87s/it, cluster=CD8_naive]
+  refit  1/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.24s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.24s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.72s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.80s/it, cluster=CD8_naive]
+  refit  2/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.34s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.34s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.78s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.87s/it, cluster=CD8_naive]
+  refit  3/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.35s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.35s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.81s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.89s/it, cluster=CD8_naive]
+  refit  4/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.31s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.31s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.75s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.84s/it, cluster=CD8_naive]
+  refit  5/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.38s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.38s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.88s/it, cluster=CD8_naive]
+  refit  6/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.36s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.36s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.80s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.88s/it, cluster=CD8_naive]
+  refit  7/20  边  91338 | BACH2_KO +0.000489  BACH2_OE -0.002724  LEF1_KO +0.000713  ZEB1_KO +0.004170

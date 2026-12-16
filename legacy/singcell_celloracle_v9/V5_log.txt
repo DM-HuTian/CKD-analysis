@@ -1,0 +1,76 @@
+[清洗] 剔除基因 122;保留 12449
+[队列] 8 供者:{'HIGH1': 'HIGH', 'HIGH2': 'HIGH', 'HIGH3': 'HIGH', 'LOW1': 'LOW', 'LOW2': 'LOW', 'LOW3': 'LOW', 'LOW4': 'LOW', 'LOW5': 'LOW'}
+[细胞] 3529
+/home/rstudio/V5_clean_perturb.py:69: FutureWarning: Use sc.pp.normalize_total instead
+  sc.pp.normalize_per_cell(adata, key_n_counts="n_counts_all")
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/preprocessing/_simple.py:590: FutureWarning: Use sc.pp.normalize_total instead
+  normalize_per_cell(
+/home/rstudio/V5_clean_perturb.py:70: FutureWarning: Use sc.pp.highly_variable_genes instead
+  flt = sc.pp.filter_genes_dispersion(adata.X, flavor="cell_ranger",
+/home/rstudio/.conda/envs/oracle/lib/python3.10/functools.py:889: UserWarning: zero-centering a sparse array/matrix densifies it.
+  return dispatch(args[0].__class__)(*args, **kw)
+/home/rstudio/V5_clean_perturb.py:77: FutureWarning: Use sc.pp.normalize_total instead
+  sc.pp.normalize_per_cell(adata); adata.raw = adata
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/preprocessing/_simple.py:590: FutureWarning: Use sc.pp.normalize_total instead
+  normalize_per_cell(
+[预处理] (3529, 2999)
+WARNING: adata.X seems to be already log-transformed.
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/celloracle/trajectory/oracle_utility.py:28: UserWarning: Color information for the ct is not found in the anndata. CellOracle is plotting the clustering data, ct, to create color data.
+  warnings.warn(message, UserWarning)
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+... storing 'ct' as categorical
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/plotting/_utils.py:347: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+[GRN] get_links ...
+  0%|          | 0/1 [00:00<?, ?it/s]  0%|          | 0/1 [00:00<?, ?it/s, cluster=CD8]100%|██████████| 1/1 [00:02<00:00,  2.66s/it, cluster=CD8]100%|██████████| 1/1 [00:02<00:00,  2.66s/it, cluster=CD8]
+[GRN] 完成并保存
+[置换] C(8,3) = 56 种分配
+[候选] 27 个 TF;BACH2 在内: True
+  10/27
+  20/27
+[置换] 真实分配是第 0 个
+
+==========================================================================================
+TF               出度      检出       余弦      置换P
+------------------------------------------------------------------------------------------
+ZEB1           1104   0.067   +0.758    0.232
+KLF12          1002   0.096   +0.697    0.286
+TCF12          1249   0.061   +0.671    0.304
+STAT1          1282   0.158   +0.399    0.232
+ID2             470   0.219   -0.370    0.518
+BHLHE40        1393   0.052   -0.369    0.554
+POLR2A          354   0.053   +0.355    0.446
+MYC            1492   0.071   +0.312    0.571
+HIVEP2          179   0.071   +0.302    0.036
+LEF1             77   0.135   +0.271    0.107
+BACH2           293   0.067   +0.262    0.054
+TCF7             82   0.222   +0.243    0.125
+MBD2           1031   0.063   -0.237    0.232
+TBX21           361   0.056   -0.213    0.661
+KLF9            897   0.065   +0.205    0.714
+ZKSCAN1          79   0.057   +0.159    0.268
+IRF9            272   0.052   +0.152    0.214
+MAZ            1376   0.053   -0.137    0.821
+ZNF652           50   0.054   +0.119    0.696
+RUNX1           235   0.067   +0.115    0.607
+GATA3           619   0.119   -0.105    0.679
+RORA            168   0.117   +0.099    0.607
+ZBTB1           492   0.115   -0.065    0.911
+IKZF3            73   0.150   -0.032    0.875
+NFATC2          359   0.050   -0.029    0.911
+
+==========================================================================================
+全局检验(已校正 TF 的多重性):
+  真实分配下的最大 |cos| = 0.758
+  56 种分配的最大 |cos|:中位 0.729,范围 [0.316, 0.877]
+  >>> 全局 P = 0.3393(下限 0.0179)
+
+  真实的最大 |cos| 明显高于打乱分布 -> 排序里有标签相关的信号。
+  混在分布中间 -> 排序由网络拓扑决定,与 mGFR 无关,到此为止。
+
+写入 /home/rstudio/brain/HIAC_v2_output/REBUILD/V5

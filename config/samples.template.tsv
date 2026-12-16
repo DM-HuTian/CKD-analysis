@@ -1,0 +1,2 @@
+donor_label	group	in_scrna_cohort	scrna_library_id	scatac_library_id	participant_id_source	note
+HIGH1	HIGH	yes	<scRNA library as delivered>	<scATAC library as delivered, or empty>	raw/clinical/clinical_date.xlsx (Probanden-ID)	<free text>

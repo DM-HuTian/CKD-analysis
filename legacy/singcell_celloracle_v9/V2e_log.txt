@@ -1,0 +1,175 @@
+
+>>> V2e 全流水线方差（PCA + 填补 + GRN 每轮重做）<<<
+    3529 细胞 x 3016 基因
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+    naive 读数细胞 893
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.14s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.14s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.83s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.87s/it, cluster=CD8_naive]
+  iter  1/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.04s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.04s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.82s/it, cluster=CD8_naive]
+  iter  2/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.03s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.03s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.83s/it, cluster=CD8_naive]
+  iter  3/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.08s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.08s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.68s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.74s/it, cluster=CD8_naive]
+  iter  4/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.12s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.12s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.90s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.93s/it, cluster=CD8_naive]
+  iter  5/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.42s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.42s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.89s/it, cluster=CD8_naive]
+  iter  6/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.45s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.45s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.83s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.93s/it, cluster=CD8_naive]
+  iter  7/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.44s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.44s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.83s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.92s/it, cluster=CD8_naive]
+  iter  8/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.49s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.49s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.86s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.96s/it, cluster=CD8_naive]
+  iter  9/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.13s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.13s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.71s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.78s/it, cluster=CD8_naive]
+  iter 10/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.07s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.07s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.93s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.95s/it, cluster=CD8_naive]
+  iter 11/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.10s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.10s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.67s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.74s/it, cluster=CD8_naive]
+  iter 12/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.11s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.11s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.68s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.75s/it, cluster=CD8_naive]
+  iter 13/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.06s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.06s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.67s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.73s/it, cluster=CD8_naive]
+  iter 14/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.12s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.12s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:06<00:00,  3.03s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:06<00:00,  3.04s/it, cluster=CD8_naive]
+  iter 15/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.26s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.26s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:06<00:00,  3.15s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:06<00:00,  3.17s/it, cluster=CD8_naive]
+  iter 16/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.17s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.17s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:06<00:00,  3.08s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:06<00:00,  3.09s/it, cluster=CD8_naive]
+  iter 17/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.16s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.16s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.73s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.79s/it, cluster=CD8_naive]
+  iter 18/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.16s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.16s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.74s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.80s/it, cluster=CD8_naive]
+  iter 19/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.15s/it, cluster=CD8_memory] 50%|█████     | 1/2 [00:03<00:03,  3.15s/it, cluster=CD8_naive] 100%|██████████| 2/2 [00:05<00:00,  2.75s/it, cluster=CD8_naive]100%|██████████| 2/2 [00:05<00:00,  2.81s/it, cluster=CD8_naive]
+  iter 20/20  PC 50  边  91240  ev1 0.10976  B2填补均值 0.05887 | BACH2_KO -0.000335  BACH2_OE +0.002326  LEF1_KO +0.000713  ZEB1_KO +0.003928
+
+================================================================================
+判读（跑前定好的）
+================================================================================
+  各轮边数的不同取值数：1 / 20
+  >>> 整条流水线是确定的。历史三次的差异来自我三个脚本之间的细微不同
+      （基因集、np.random.seed 的位置），不是统计波动。
+      结论：结果对无关紧要的预处理选择敏感 —— 同样不能进正文。
+
+写入 /home/rstudio/brain/HIAC_v2_output/REBUILD/V2_celloracle/V2e_pipeline_variance.csv

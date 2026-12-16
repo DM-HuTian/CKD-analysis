@@ -1,0 +1,72 @@
+[列] 供者=donor 分组=group 标签=cluster
+AnnData object with n_obs × n_vars = 3763 × 12571
+    obs: 'donor', 'singleR', 'mGFR', 'cluster', 'batch', 'group', 'nCount', 'nFeature', 'lab', 'stratum'
+    layers: 'raw_count'
+stratum  group
+memory   HIGH      882
+         LOW      1908
+naive    HIGH      407
+         LOW       566
+dtype: int64
+/home/rstudio/V3_driver_screen.py:72: FutureWarning: Use sc.pp.normalize_total instead
+  sc.pp.normalize_per_cell(adata, key_n_counts="n_counts_all")
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/preprocessing/_simple.py:590: FutureWarning: Use sc.pp.normalize_total instead
+  normalize_per_cell(
+/home/rstudio/V3_driver_screen.py:73: FutureWarning: Use sc.pp.highly_variable_genes instead
+  filt = sc.pp.filter_genes_dispersion(adata.X, flavor="cell_ranger",
+/home/rstudio/.conda/envs/oracle/lib/python3.10/functools.py:889: UserWarning: zero-centering a sparse array/matrix densifies it.
+  return dispatch(args[0].__class__)(*args, **kw)
+/home/rstudio/V3_driver_screen.py:82: FutureWarning: Use sc.pp.normalize_total instead
+  sc.pp.normalize_per_cell(adata)
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/preprocessing/_simple.py:590: FutureWarning: Use sc.pp.normalize_total instead
+  normalize_per_cell(
+[预处理] (3763, 2999)
+WARNING: adata.X seems to be already log-transformed.
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/celloracle/trajectory/oracle_utility.py:28: UserWarning: Color information for the stratum is not found in the anndata. CellOracle is plotting the clustering data, stratum, to create color data.
+  warnings.warn(message, UserWarning)
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+... storing 'lab' as categorical
+... storing 'stratum' as categorical
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/plotting/_utils.py:347: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+[GRN] get_links ...
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=memory] 50%|█████     | 1/2 [00:02<00:02,  2.91s/it, cluster=memory] 50%|█████     | 1/2 [00:02<00:02,  2.91s/it, cluster=naive] 100%|██████████| 2/2 [00:05<00:00,  2.46s/it, cluster=naive]100%|██████████| 2/2 [00:05<00:00,  2.53s/it, cluster=naive]
+[GRN] 拟合完成
+[观测] naive HIGH 407 细胞, LOW 566 细胞
+[候选] 20 个 TF（出度排序,检出 >= 10%）
+  10/20
+  20/20
+
+====================================================================================================
+最能复现观测表型的 25 个 TF
+====================================================================================================
+TF              出度      检出    自身log2FC       模拟幅度       余弦  方向
+KLF12         1787   0.134      -2.195     1.1227   +0.851  降低可复现  <- 与自身变化方向一致
+STAT1         2135   0.183      -0.787     0.7105   +0.829  降低可复现  <- 与自身变化方向一致
+MBD2          1871   0.106      -1.855     0.4108   +0.738  降低可复现  <- 与自身变化方向一致
+KLF6          2319   0.361      -0.349     0.8287   +0.655  降低可复现  <- 与自身变化方向一致
+KLF13         2081   0.211      -0.563     0.6951   +0.653  降低可复现  <- 与自身变化方向一致
+JUN            800   0.413      +1.312     0.9484   -0.601  升高可复现  <- 与自身变化方向一致
+IRF3           835   0.114      -1.438     0.2292   +0.566  降低可复现  <- 与自身变化方向一致
+SMARCC1        566   0.122      -1.315     0.2369   +0.537  降低可复现  <- 与自身变化方向一致
+FOS           2081   0.300      +1.180     0.7118   -0.536  升高可复现  <- 与自身变化方向一致
+HIVEP2         333   0.102      -1.532     0.1553   +0.497  降低可复现  <- 与自身变化方向一致
+STAT4          359   0.176      -1.426     0.3736   +0.456  降低可复现  <- 与自身变化方向一致
+GATA3          901   0.138      -0.466     0.1288   +0.417  降低可复现  <- 与自身变化方向一致
+MYBL1          483   0.106      -0.842     0.0591   +0.324  降低可复现  <- 与自身变化方向一致
+THAP11         326   0.107      -0.685     0.0881   +0.315  降低可复现  <- 与自身变化方向一致
+RORA           310   0.154      -1.876     0.3234   +0.282  降低可复现  <- 与自身变化方向一致
+LEF1           150   0.173      -1.365     0.7754   +0.207  降低可复现  <- 与自身变化方向一致
+TCF7           125   0.262      -1.089     0.6067   +0.118  降低可复现  <- 与自身变化方向一致
+CBFB            31   0.108      -1.178     0.0696   +0.064  降低可复现  <- 与自身变化方向一致
+JUNB           762   0.639      +0.793     1.1468   -0.027  升高可复现  <- 与自身变化方向一致
+ARID5B          45   0.134      -0.663     0.0670   +0.013  降低可复现  <- 与自身变化方向一致
+
+余弦分布: 中位 +0.371, 2.5%-97.5% [-0.570, +0.841]
+
+写入 /home/rstudio/brain/HIAC_v2_output/REBUILD/V3/V3_driver_screen.csv

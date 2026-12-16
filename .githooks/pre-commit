@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuse commits that contain data files, large files or participant identifiers.
+repo=$(git rev-parse --show-toplevel) || exit 1
+exec python3 "$repo/tools/check_sensitive.py" --staged

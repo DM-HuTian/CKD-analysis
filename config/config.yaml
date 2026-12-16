@@ -1,0 +1,177 @@
+# HIAC analysis configuration.
+# Paths are relative to data_root, which is set in config/local.yaml (not committed).
+# Parameters are those stated in the Methods of manuscript v9 or recovered from the v9 objects and scripts
+# (the source is noted next to each block).
+
+project: HIAC
+genome: GRCh38
+
+layout:
+  metadata: metadata
+  raw: raw
+  reference: reference
+  processed: processed
+  results: results
+  figures: results/figures
+  panels: results/panels
+  tables: results/tables
+  source_data: results/source_data
+  logs: results/logs
+  provenance: results/provenance
+
+modalities: [clinical, scrna, scatac]
+
+inputs:
+  sample_sheet: metadata/samples.tsv
+  v9_cells: metadata/scrna_v9_cells.tsv.gz           # cell set and manual annotation of the v9 object (written by step 0b)
+  clock_coefficients: reference/scrna/ping2026_clock_coefficients_TableS3.xlsx   # Ping et al. 2026, Immunity, Table S3
+  scimmuaging_models: reference/scrna/scimmuaging_all_model.RDS                  # Li et al. 2025, scImmuAging data/all_model.RDS (GitHub 112f8fa)
+  processing_delay: reference/scrna/massoni_badosa2020_processing_delay.tsv      # Massoni-Badosa et al. 2020
+  ma_ageing_set: reference/scrna/ma2020_rat_aging_up.txt                        # MA_RAT_AGING_UP as used in v9 (107 genes)
+  tf_network: reference/scrna/collectri_human.rds                                # CollecTRI network as used in v9 (OmniPath static table)
+  v9_outputs: reference/v9_outputs                                               # v9 source data and supplementary tables, for checks
+  celloracle_base_grn: reference/scrna/celloracle_hg19_TFinfo_dataframe_gimmemotifsv5_fpr2_threshold_10_20210630.parquet   # CellOracle promoter base GRN
+  v9_celloracle_dir: reference/v9_celloracle                                     # v9 CellOracle scripts, logs and result tables (Supplementary Note 2)
+  v9_scatac_dir: reference/v9_scatac                                             # v9 scATAC export: cells, peaks, motifs, report, scripts
+  scatac_v9_cells: metadata/scatac_v9_cells.tsv.gz                               # v9 scATAC labels and QC per cell (written by scatac step 1; protected)
+  donor_clinical: metadata/donor_clinical.tsv   # mGFR, age, sex, height, weight per donor label (protected)
+  sensitive_ids: metadata/sensitive_ids.txt
+  clinical_export: raw/clinical/filtered_patients.csv
+  clinical_short_table: raw/clinical/clinical_date.xlsx
+  data_dictionary_dir: raw/clinical/data_dictionary
+  scrna_dir: raw/scrna
+  scatac_dir: raw/scatac
+  v9_scrna_object: processed/scrna/00_v9_objects/HIGH_vs_LOW_celltypenew_with_meta_singleR.rds   # object behind manuscript v9, for comparison
+
+upstream:
+  scrna_platforms:
+    singleron:
+      libraries: 8
+      pipeline: CeleScope 2.0.7
+      cell_calling: EmptyDrops_CR
+      reference: Homo_sapiens_ensembl_99
+      input_format: mtx                  # barcodes.tsv.gz, features.tsv.gz, matrix.mtx.gz
+    tenx_flex:
+      libraries: 4
+      pipeline: cellranger-9.0.1 multi
+      reference: GRCh38-2024-A
+      probe_set: Chromium_Human_Transcriptome_Probe_Set_v1.1.0_GRCh38-2024-A
+      input_format: mtx                  # outs/multi/count/raw_feature_bc_matrix; cells called by min.features 200 (as in v9)
+  scrna_joint_gene_universe: shared Ensembl IDs of both platforms (18,092)
+  scatac_cellranger_version: "2.1.0"
+  scatac_reference: refdata-cellranger-arc-GRCh38-2024-A
+
+params:
+  seed: 1
+  groups: {high: HIGH, low: LOW}
+  scrna:
+    qc_min_cells: 3                      # CreateSeuratObject(min.cells) of the original per-sample script
+    qc_min_features: 200                 # CreateSeuratObject(min.features) and lower nFeature bound
+    qc_max_features: 6000
+    qc_max_percent_mt: 12
+    qc_mt_pattern: "^MT-"
+    normalization: SCTransform
+    donor_label_source: v9               # v9: donor labels of the v9 object; sample_sheet: samples.tsv. Identical since 2026-12-16, when samples.tsv took the v9 library assignment of LOW2/LOW3 (see samples.tsv note)
+    cell_set: v9                         # v9: the 69,525 cells of the v9 object (metadata/scrna_v9_cells.tsv.gz); all: every cell passing QC
+    integration_params:                  # as recorded in the v9 object (Seurat 4, SeuratObject 4.1.4), step 0 report
+      sct_vst_flavor: v1                 # Seurat 4 default; one model fitted on all cells together
+      sct_vars_to_regress: []
+      sct_variable_features: 3000
+      sct_conserve_memory: true          # v9: false (server); true gives the same model without the all-gene residual matrix
+      npcs: 50
+      pca_seed: 42
+      harmony_group_by: orig.ident       # not recorded in the object; donors per the Methods
+      dims: 30
+      k_param: 20
+      cluster_resolution: 0.5
+      cluster_algorithm: 1
+      cluster_seed: 0
+      umap_n_neighbors: 30
+      umap_min_dist: 0.3
+      umap_metric: cosine
+      umap_seed: 42
+    integration: harmony
+    integration_var: donor
+    batch_var: platform                  # Singleron vs 10x Flex (= depth batch of manuscript v9)
+    annotation: SingleR
+    annotation_reference: MonacoImmuneData
+    annotation_level: fine
+  scatac:                              # as in the v9 scripts scATACQC.R, 42-1.R, 42.R, 44B.R (reference/v9_scatac)
+    qc:
+      min_cells: 10                    # peaks detected in >= 10 cells
+      min_features: 200                # cells with >= 200 peaks
+      min_fragments: 3000              # fragments in peaks (nCount_ATAC), exclusive bounds
+      max_fragments: 100000
+      min_tss: 2
+      max_nucleosome: 4
+      min_frip: 15                     # % of fragments in peaks
+      max_blacklist: 0.05
+    peak_width: [20, 10000]            # common peak set: reduced union of the four libraries
+    top_features: q5
+    lsi_dims: [2, 30]                  # LSI component 1 tracks depth
+    seed: 42
+    umap_neighbors: 30
+    umap_min_dist: 0.3
+    cluster_resolution: 0.5
+    cluster_algorithm: 3               # SLM
+    label_transfer:                    # v9 parameters not recorded; Signac vignette defaults
+      reference_labels: singleR_label
+      n_features: 2000
+      dims: [2, 30]
+      max_cells_per_label: 1000        # reference cells per label (memory of the CCA; 24 GB was not enough for all 69,525)
+    min_prediction_score: 0.30
+    figure_labels: v9                  # labels of Fig. 1g-j, 4 and Supp. Fig. 6c, 8: v9 (frozen, as scRNA final_celltype) or transferred (step 4, sensitivity)
+    motifs:
+      database: JASPAR2020             # v9: JASPAR2020, CORE, human (633 matrices); the manuscript cites JASPAR 2022
+      species: 9606
+      collection: CORE
+  composition:
+    n_permutations: 2000                # within-batch permutations of mGFR for the primary beta-binomial model (~6 min)
+    primary: naive_CD8_fraction_of_CD8
+    model: beta_binomial
+    or_per_mgfr_units: 10
+  pseudobulk:
+    min_cells_per_donor: 10
+    min_donors_per_group: 3
+    gene_min_counts: 10
+    gene_min_fraction_donors: 0.5
+    design: "~ depth_batch + group"
+    nominal_p: 0.01
+  enrichment:
+    nPermSimple: 10000
+    minSize: 10
+    maxSize: 2000
+    eps: 0
+  tf_activity:
+    network: CollecTRI
+    method: ulm
+    min_targets: 5
+  accessibility:
+    top_n_peaks: 2000
+    min_cpm_all_donors: 1
+  cellchat:
+    database: CellChatDB.human
+    min_cells_per_group: 25
+    min_cells_filter: 10
+    method: triMean
+  clocks:                               # Supplementary Note 1 (as in v9 F3_rerun_clock.R and run_scImmuAging.R)
+    ping_min_cells: 20
+    ping_min_genes: 50
+    scimmuaging_min_cells: 5
+    scimmuaging_min_genes: 5
+  ranking_check:                        # Supplementary Note 3 (as in v9 F3_figure_v12.R)
+    population: CD8 pooled
+    minSize: 10
+    maxSize: 500
+    nPermSimple: 20000
+  perturbation:                         # Supplementary Note 2 (as in v9 V1_export_cd8_for_celloracle.R and V5_clean_perturb.py)
+    min_cells_gene: 10                  # export: genes detected in >= 10 CD8 T cells
+    ieg: [FOS, FOSB, JUN, JUNB, JUND, EGR1, EGR2, EGR3, ATF3, IER2, DUSP1, ZFP36, NR4A1, KLF6]
+    n_hvg: 3000
+    base_grn: hg19_gimmemotifsv5_fpr2   # CellOracle prebuilt human promoter base GRN
+    alpha: 10
+    link_p: 0.001
+    min_detect: 0.05
+    n_tf_max: 150
+    n_prop: 3
+    seed: 0

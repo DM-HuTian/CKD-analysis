@@ -1,0 +1,57 @@
+Bootstrap: docker
+From: rocker/r-ver:4.5.1
+
+# Analysis environment for hiac-analysis (Singularity 3.11.3).
+# R 4.5.1 with the packages in r-packages.tsv (exact versions; Bioconductor 3.21) and a Python 3.10 environment with
+# CellOracle for scripts/scrna/15_celloracle.py. Code and data are not in the image: bind the project folder at run time.
+# Build:  singularity build --fakeroot hiac.sif containers/hiac.def   (from the repository folder; see containers/README.md)
+
+%labels
+    Project HIAC
+    R 4.5.1
+    Bioconductor 3.21
+    CellOracle 0.20.0
+
+%files
+    containers/install_r_packages.R /opt/hiac/install_r_packages.R
+    containers/r-packages.tsv /opt/hiac/r-packages.tsv
+    envs/celloracle.txt /opt/hiac/celloracle.txt
+
+%environment
+    export LC_ALL=C.UTF-8 LANG=C.UTF-8
+    export HIAC_CELLORACLE_PYTHON=/opt/celloracle/bin/python
+    export OMP_NUM_THREADS=1
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential gfortran cmake pkg-config git curl ca-certificates bzip2 \
+        libcurl4-openssl-dev libssl-dev libxml2-dev libgit2-dev libssh2-1-dev \
+        libhdf5-dev libgsl-dev libglpk-dev libgmp-dev libfftw3-dev libzstd-dev liblzma-dev libbz2-dev zlib1g-dev libdeflate-dev \
+        libpng-dev libjpeg-dev libtiff-dev libfreetype6-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev \
+        libcairo2-dev libxt-dev libmagick++-dev libudunits2-dev libgeos-dev \
+        fonts-dejavu fonts-liberation
+    rm -rf /var/lib/apt/lists/*
+
+    # R packages at the versions recorded on the analysis computer
+    Rscript /opt/hiac/install_r_packages.R /opt/hiac/r-packages.tsv /opt/hiac/r-packages-installed.tsv
+
+    # Python 3.10 with CellOracle (micromamba only provides the interpreter; packages come from envs/celloracle.txt)
+    curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /usr/local bin/micromamba
+    /usr/local/bin/micromamba create -y -p /opt/celloracle -c conda-forge python=3.10
+    /opt/celloracle/bin/pip install --no-cache-dir "setuptools<81" Cython==3.3.2 numpy==1.26.4
+    /opt/celloracle/bin/pip install --no-cache-dir --no-build-isolation -r /opt/hiac/celloracle.txt
+    /opt/celloracle/bin/python -c "import celloracle; print('celloracle', celloracle.__version__)"
+    /usr/local/bin/micromamba clean -a -y
+
+%test
+    Rscript -e 'for (p in c("Seurat", "Signac", "DESeq2", "CellChat", "glmmTMB", "fgsea", "decoupleR")) library(p, character.only = TRUE); cat("R packages OK\n")'
+    /opt/celloracle/bin/python -c "import celloracle"
+
+%help
+    Analysis environment of hiac-analysis. Run the workflow with the project folder bound to /project:
+      singularity exec --bind /path/to/HIAC_project:/project \
+        --env HIAC_REPO=/project/hiac-analysis,HIAC_DATA_ROOT=/project/hiac-data \
+        hiac.sif Rscript /project/hiac-analysis/workflow/run_all.R

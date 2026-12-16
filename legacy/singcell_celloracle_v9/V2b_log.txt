@@ -1,0 +1,150 @@
+
+>>> V2b BACH2 虚拟扰动（读数限定 naive CD8）<<<
+[1/7] 读 V1 导出的 CD8 数据 ...
+    3763 细胞 x 12571 基因
+    只用 Shallow 批次 -> 3529 细胞（8 供者）
+    cluster: {'CD8_memory': 2636, 'CD8_naive': 893}
+    供者 x cluster:
+cluster  CD8_memory  CD8_naive
+donor                         
+HIGH1           199         86
+HIGH2           238        194
+HIGH3           314         51
+LOW1             68         10
+LOW2            626        420
+LOW3            574         35
+LOW4            249         95
+LOW5            368          2
+[2/7] 预处理 ...
+    HVG 2999 + 强制保留 17（ACTN1,ADGRG1,CD27,CD28,CX3CR1,EOMES,FOXO1,FOXP1,IL7R,LAG3,NOSIP,PASK,PRDM1,S1PR1,SATB1,SELL,TCF7）-> 3016 基因
+    UMAP 完成，3529 细胞 x 3016 基因
+[3/7] CellOracle + 人类启动子 base GRN ...
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+Data not found in the local folder. Loading data from github. Data will be saved at /home/rstudio/celloracle_data/promoter_base_GRN
+  0%|          | 0.00/5.26M [00:00<?, ?B/s] 95%|█████████▍| 4.98M/5.26M [00:00<00:00, 52.3MB/s]100%|██████████| 5.26M/5.26M [00:00<00:00, 53.9MB/s]
+    base GRN: co.data.load_human_promoter_base_GRN() -> (37003, 1096)
+WARNING: adata.X seems to be already log-transformed.
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+    kNN 填补：n_pca_dims=50, k=88
+
+    --- 循环风险诊断（只报告，不中断）---
+    填补后 BACH2：全部细胞 R2(cluster+batch) = 0.067
+                  naive 细胞内 R2(donor)      = 0.448
+    原始检出率：全部 6.7%  naive 15.6%
+    naive 细胞按供者的填补均值 / 原始检出率：
+               n  imp_mean    det
+group donor                      
+HIGH  HIGH1   86     0.574  0.628
+      HIGH2  194     0.112  0.149
+      HIGH3   51     0.099  0.196
+LOW   LOW1    10     0.186  0.100
+      LOW2   420     0.050  0.076
+      LOW3    35     0.119  0.171
+      LOW4    95     0.042  0.063
+      LOW5     2     0.349  0.500
+    读法：naive 内 R2(donor) 高 = 填补值主要是供者身份，扰动会偏向高表达供者的细胞。
+          这是剂量效应，不是 bug，但下面按供者拆开的那一栏要一起看。
+
+[4/7] 按 cluster 拟合 GRN（最慢的一步）...
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:00<00:00,  1.95it/s, cluster=CD8_memory] 50%|█████     | 1/2 [00:00<00:00,  1.95it/s, cluster=CD8_naive] 100%|██████████| 2/2 [00:01<00:00,  1.56it/s, cluster=CD8_naive]100%|██████████| 2/2 [00:01<00:00,  1.60it/s, cluster=CD8_naive]
+    可扰动的 TF：110 个
+
+[5/7] 阴性对照（表达量 / 出度 / naive:memory 偏斜 三维匹配）...
+    BACH2      均值 0.059  出度  45  偏斜 +1.65
+      对照 NR3C2      均值 0.025  出度  60  偏斜 +1.26  距离 1.27
+      对照 NFKB1      均值 0.055  出度  97  偏斜 +0.79  距离 1.82
+      对照 ZEB1       均值 0.053  出度 216  偏斜 +0.81  距离 2.91
+      对照 HIVEP2     均值 0.047  出度  22  偏斜 +0.50  距离 2.99
+      对照 PBX3       均值 0.017  出度  86  偏斜 +0.68  距离 3.53
+      对照 BACH1      均值 0.027  出度  21  偏斜 +0.53  距离 3.60
+      对照 NPAS2      均值 0.002  出度  24  偏斜 +0.82  距离 4.16
+      对照 ATF3       均值 0.006  出度  40  偏斜 +0.63  距离 4.24
+      对照 RFX3       均值 0.026  出度  36  偏斜 +0.31  距离 4.37
+      对照 ATF6       均值 0.042  出度  10  偏斜 +0.35  距离 4.79
+    对照偏斜中位 +0.66 vs BACH2 +1.65
+
+[6/7] 跑扰动（读数限定 CD8_naive）...
+    naive->memory 轴（UMAP）：[-0.262, -0.965]
+    过表达用值 = 观察分布 99 分位 = 0.846
+    读数细胞数 893 / 3529
+    BACH2 KO               dSTEM +0.0000  dTERM -0.0003  score -0.0003  shift +0.0073
+      按供者拆（确认不是单个供者的细胞在出力）：
+        HIGH1   n=  86  score -0.0013
+        HIGH2   n= 194  score -0.0002
+        HIGH3   n=  51  score -0.0003
+        LOW1    n=  10  score -0.0005
+        LOW2    n= 420  score -0.0001
+        LOW3    n=  35  score -0.0003
+        LOW4    n=  95  score -0.0001
+    BACH2 OE               dSTEM +0.0000  dTERM +0.0020  score +0.0020  shift +0.0036
+      按供者拆（确认不是单个供者的细胞在出力）：
+        HIGH1   n=  86  score +0.0008
+        HIGH2   n= 194  score +0.0020
+        HIGH3   n=  51  score +0.0021
+        LOW1    n=  10  score +0.0018
+        LOW2    n= 420  score +0.0022
+        LOW3    n=  35  score +0.0020
+        LOW4    n=  95  score +0.0022
+    POS->eff TCF7 KO       dSTEM +0.0000  dTERM +0.0000  score +0.0000  shift +0.0385
+    POS->eff LEF1 KO       dSTEM -0.0009  dTERM +0.0000  score +0.0009  shift -0.0733
+    POS->eff FOXO1 KO      dSTEM +0.0000  dTERM +0.0000  score +0.0000  shift -0.0780
+    POS->stem PRDM1 KO     dSTEM +0.0000  dTERM -0.0000  score -0.0001  shift -0.0808
+    POS->stem TBX21 KO     dSTEM +0.0000  dTERM -0.0000  score -0.0000  shift -0.0815
+    CTRL NR3C2 KO          dSTEM +0.0000  dTERM +0.0000  score +0.0000  shift -0.2433
+    CTRL NFKB1 KO          dSTEM -0.0021  dTERM -0.0001  score +0.0020  shift -0.4134
+    CTRL ZEB1 KO           dSTEM -0.0041  dTERM -0.0002  score +0.0039  shift -0.4557
+    CTRL HIVEP2 KO         dSTEM +0.0000  dTERM +0.0000  score +0.0000  shift +0.0173
+    CTRL PBX3 KO           dSTEM -0.0005  dTERM -0.0000  score +0.0005  shift -0.3055
+    CTRL BACH1 KO          dSTEM +0.0000  dTERM +0.0000  score -0.0000  shift -0.1226
+    CTRL NPAS2 KO          dSTEM +0.0000  dTERM +0.0000  score +0.0000  shift +0.0003
+    CTRL ATF3 KO           dSTEM -0.0000  dTERM +0.0000  score +0.0000  shift +0.0465
+    CTRL RFX3 KO           dSTEM +0.0003  dTERM +0.0000  score -0.0003  shift -0.2557
+    CTRL ATF6 KO           dSTEM -0.0003  dTERM -0.0000  score +0.0003  shift -0.0643
+
+[7/7] 判读
+========================================================================
+
+--- 阳性对照（模拟有没有判断力）---
+  POS->eff TCF7 KO       score +0.0000  期望 正(朝effector)  **不对**
+  POS->eff LEF1 KO       score +0.0009  期望 正(朝effector)  对
+  POS->eff FOXO1 KO      score +0.0000  期望 正(朝effector)  **不对**
+  POS->stem PRDM1 KO     score -0.0001  期望 负(朝stem)  对
+  POS->stem TBX21 KO     score -0.0000  期望 负(朝stem)  对
+  -> 3/5 方向正确。
+  -> 方向对不上，这台模拟没有判断力，BACH2 的数字不要用。
+
+--- BACH2 ---
+  KO score -0.0003 | 对照 |score| 中位 0.0002 最大 0.0039 (n=10) | 经验 P = 0.545
+  方向：朝 stem（与预期相反）
+  OE score +0.0020 -> 镜像对照通过（反号）
+
+  合格线（跑前定的）：阳性对照方向对 + 镜像反号 + 经验 P<0.1 + score>0。
+  经验 P 的下限是 1/(1+10) = 0.091 —— 到了下限就是到头了，不是没打中。
+
+--- 全表（按 score 排）---
+             label   gene   value  d_stem  d_term   score  shift_to_memory
+      CTRL ZEB1 KO   ZEB1 +0.0000 -0.0041 -0.0002 +0.0039          -0.4557
+     CTRL NFKB1 KO  NFKB1 +0.0000 -0.0021 -0.0001 +0.0020          -0.4134
+          BACH2 OE  BACH2 +0.8462 +0.0000 +0.0020 +0.0020          +0.0036
+  POS->eff LEF1 KO   LEF1 +0.0000 -0.0009 +0.0000 +0.0009          -0.0733
+      CTRL PBX3 KO   PBX3 +0.0000 -0.0005 -0.0000 +0.0005          -0.3055
+      CTRL ATF6 KO   ATF6 +0.0000 -0.0003 -0.0000 +0.0003          -0.0643
+      CTRL ATF3 KO   ATF3 +0.0000 -0.0000 +0.0000 +0.0000          +0.0465
+     CTRL NPAS2 KO  NPAS2 +0.0000 +0.0000 +0.0000 +0.0000          +0.0003
+  POS->eff TCF7 KO   TCF7 +0.0000 +0.0000 +0.0000 +0.0000          +0.0385
+     CTRL NR3C2 KO  NR3C2 +0.0000 +0.0000 +0.0000 +0.0000          -0.2433
+    CTRL HIVEP2 KO HIVEP2 +0.0000 +0.0000 +0.0000 +0.0000          +0.0173
+ POS->eff FOXO1 KO  FOXO1 +0.0000 +0.0000 +0.0000 +0.0000          -0.0780
+POS->stem TBX21 KO  TBX21 +0.0000 +0.0000 -0.0000 -0.0000          -0.0815
+     CTRL BACH1 KO  BACH1 +0.0000 +0.0000 +0.0000 -0.0000          -0.1226
+POS->stem PRDM1 KO  PRDM1 +0.0000 +0.0000 -0.0000 -0.0001          -0.0808
+          BACH2 KO  BACH2 +0.0000 +0.0000 -0.0003 -0.0003          +0.0073
+      CTRL RFX3 KO   RFX3 +0.0000 +0.0003 +0.0000 -0.0003          -0.2557
+
+图：/home/rstudio/brain/HIAC_v2_output/REBUILD/V2_celloracle/V2b_perturbation.pdf
+
+写入 /home/rstudio/brain/HIAC_v2_output/REBUILD/V2_celloracle

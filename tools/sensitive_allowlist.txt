@@ -1,0 +1,3 @@
+# Paths (shell patterns, relative to the repository root) that may have a blocked file type
+# because they hold no data. Content is still scanned for identifiers.
+config/samples.template.tsv

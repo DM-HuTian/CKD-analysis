@@ -1,0 +1,107 @@
+/home/rstudio/V4_driver_deep.py:48: FutureWarning: Use sc.pp.normalize_total instead
+  sc.pp.normalize_per_cell(adata, key_n_counts="n_counts_all")
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/preprocessing/_simple.py:590: FutureWarning: Use sc.pp.normalize_total instead
+  normalize_per_cell(
+/home/rstudio/V4_driver_deep.py:49: FutureWarning: Use sc.pp.highly_variable_genes instead
+  flt = sc.pp.filter_genes_dispersion(adata.X, flavor="cell_ranger",
+/home/rstudio/.conda/envs/oracle/lib/python3.10/functools.py:889: UserWarning: zero-centering a sparse array/matrix densifies it.
+  return dispatch(args[0].__class__)(*args, **kw)
+/home/rstudio/V4_driver_deep.py:56: FutureWarning: Use sc.pp.normalize_total instead
+  sc.pp.normalize_per_cell(adata); adata.raw = adata
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/preprocessing/_simple.py:590: FutureWarning: Use sc.pp.normalize_total instead
+  normalize_per_cell(
+[预处理] (3763, 3999)
+WARNING: adata.X seems to be already log-transformed.
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/celloracle/trajectory/oracle_utility.py:28: UserWarning: Color information for the stratum is not found in the anndata. CellOracle is plotting the clustering data, stratum, to create color data.
+  warnings.warn(message, UserWarning)
+... storing 'donor' as categorical
+... storing 'singleR' as categorical
+... storing 'cluster' as categorical
+... storing 'batch' as categorical
+... storing 'group' as categorical
+... storing 'stratum' as categorical
+/home/rstudio/.conda/envs/oracle/lib/python3.10/site-packages/scanpy/plotting/_utils.py:347: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loading prebuilt promoter base-GRN. Version: hg19_gimmemotifsv5_fpr2
+[GRN] get_links ...
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s, cluster=memory] 50%|█████     | 1/2 [00:04<00:04,  4.77s/it, cluster=memory] 50%|█████     | 1/2 [00:04<00:04,  4.77s/it, cluster=naive] 100%|██████████| 2/2 [00:08<00:00,  3.91s/it, cluster=naive]100%|██████████| 2/2 [00:08<00:00,  4.04s/it, cluster=naive]
+[GRN] 拟合完成并已保存
+[观测] naive HIGH 407 / LOW 566 细胞
+[候选] 59 个 TF;BACH2 在内: True
+  10/59
+  20/59
+  30/59
+  40/59
+  50/59
+
+========================================================================================================
+TF              出度     检出    自身log2FC       幅度      余弦      残差余弦
+--------------------------------------------------------------------------------------------------------
+FOS           2977  0.300      +1.225   0.8306  -0.700    -0.776
+JUNB          1061  0.639      +0.858   1.1532  -0.087    -0.668
+TCF12         3012  0.078      -1.986   0.5681  +0.806    +0.564
+KLF12         2571  0.134      -2.136   1.0233  +0.843    +0.511
+ZEB1          2564  0.090      -1.648   0.8297  +0.808    +0.499
+GTF2I         1035  0.112      -1.225   0.1484  +0.754    +0.454
+SIN3A         2999  0.071      -1.602   0.3223  +0.858    +0.414
+MEF2A         2573  0.055      -1.373   0.1624  +0.714    +0.393
+STAT1         2955  0.183      -0.733   0.5546  +0.814    +0.388
+JUN           1161  0.413      +1.356   0.8737  -0.613    -0.377
+MECP2         1997  0.091      -1.623   0.2191  +0.709    +0.365
+NFKB1         1876  0.098      -1.191   0.5612  +0.791    +0.361
+YY1           3621  0.161      -0.564   0.2732  +0.814    +0.356
+POLR2A         807  0.090      -2.017   0.3181  +0.782    +0.334
+ELK4          2345  0.102      -1.726   0.6685  +0.772    +0.316
+NFATC2         837  0.091      -2.387   0.1476  +0.712    +0.281
+SMARCC1        744  0.122      -1.234   0.2028  +0.573    +0.239
+NR3C2          772  0.061      -2.467   0.2701  +0.566    +0.227
+TCF7           176  0.262      -1.009   0.7135  +0.159    -0.210
+RUNX1          479  0.091      -1.860   0.1421  +0.476    +0.206
+ARID2          453  0.067      -2.379   0.0973  +0.464    +0.203
+ZNF652         115  0.073      -1.491   0.0590  +0.286    +0.189
+RFX7          1087  0.067      -2.043   0.1391  +0.400    +0.188
+LEF1           197  0.173      -1.293   0.5852  +0.205    -0.184
+STAT4          495  0.176      -1.374   0.3299  +0.452    +0.177
+ZBTB1         1052  0.149      -0.894   0.1594  +0.648    +0.170
+RUNX2          657  0.064      -0.885   0.1076  +0.547    +0.161
+IRF3          1103  0.114      -1.296   0.1951  +0.553    +0.147
+RORA           429  0.154      -1.750   0.3010  +0.327    +0.130
+HIVEP2         455  0.102      -1.362   0.1351  +0.398    +0.128
+
+原余弦 中位 +0.398  残差余弦 中位 +0.089  97.5% +0.505
+
+========================================================================================================
+
+FOS（残差余弦 -0.776）推动最大的 20 个基因:
+  JUNB-, FOS-, JUN-, RPS27-, RPLP1-, RPL18-, B2M-, RPS14-, RPS2-, DUSP1-, RPS13-, RPL13-, RPL18A-, PTMA-, ZFP36L2-, IER2-, RPLP0-, IFITM1-, RPL15-, S100A4-
+  与观测前 50 重叠 12/20: B2M, JUNB, PTMA, RPL13, RPL15, RPL18, RPL18A, RPLP1, RPS13, RPS14, RPS2, RPS27
+
+JUNB（残差余弦 -0.668）推动最大的 20 个基因:
+  JUNB-, MALAT1+, JUN-, LINC00486+, IL32-, IL7R-, PFN1-, LTB-, RPS27-, DUSP1-, RPL23+, TMSB4X-, SUN2-, RPL18-, PTPRC+, RPS14-, BACH2+, CXCR4-, RPL15-, MYC-
+  与观测前 50 重叠 7/20: JUNB, LINC00486, MALAT1, RPL15, RPL18, RPS14, RPS27
+
+TCF12（残差余弦 +0.564）推动最大的 20 个基因:
+  RPL21+, RPL39+, RPL23A+, RPS15+, RPL41+, RPS3A+, RPS7+, RPS2+, RPL18A+, RPL30+, RPS19+, RPL13A+, RPL29+, RPS13+, RPL15+, RPS27+, RPL31+, RPS28+, RPLP2+, TMSB10+
+  与观测前 50 重叠 18/20: RPL13A, RPL15, RPL18A, RPL21, RPL23A, RPL29, RPL30, RPL31, RPL39, RPL41, RPLP2, RPS13, RPS15, RPS19, RPS2, RPS27, RPS3A, RPS7
+
+KLF12（残差余弦 +0.511）推动最大的 20 个基因:
+  RPL31+, RPS3A+, RPS2+, B2M+, RPL15+, RPLP2+, RPS27+, RPL23A+, PTMA+, RPL21+, RPS18+, TMSB10+, RPS14+, CD52+, RPL26+, RPS19+, RPL37A+, KLF12-, TMSB4X+, RPL3+
+  与观测前 50 重叠 14/20: B2M, PTMA, RPL15, RPL21, RPL23A, RPL3, RPL31, RPLP2, RPS14, RPS18, RPS19, RPS2, RPS27, RPS3A
+
+ZEB1（残差余弦 +0.499）推动最大的 20 个基因:
+  RPS27+, RPS14+, RPL23A+, ARHGAP15-, RPL27A+, RPS2+, RPS19+, RPL18A+, RPL13+, RPL13A+, RPL37+, RPLP2+, RPL29+, RPL15+, RPL31+, PTMA+, PDE3B-, TMSB10+, CD52+, ZEB1-
+  与观测前 50 重叠 15/20: PTMA, RPL13, RPL13A, RPL15, RPL18A, RPL23A, RPL27A, RPL29, RPL31, RPL37, RPLP2, RPS14, RPS19, RPS2, RPS27
+
+GTF2I（残差余弦 +0.454）推动最大的 20 个基因:
+  GTF2I-, RPL32+, PTMA+, RPL37+, RPL12+, RPS28+, RPL31+, RPL23A+, B2M+, RPS2+, RPL15+, RPS3A+, RPS27+, RPS18+, RPL7+, PRKCA-, RPLP2+, RPL34+, RPLP1+, RPS14+
+  与观测前 50 重叠 15/20: B2M, PTMA, RPL15, RPL23A, RPL31, RPL32, RPL34, RPL37, RPLP1, RPLP2, RPS14, RPS18, RPS2, RPS27, RPS3A
+
+SIN3A（残差余弦 +0.414）推动最大的 20 个基因:
+  MALAT1+, RPLP1+, RPL32+, RPL39+, RPS27+, RPL18A+, RPLP2+, RPS19+, RPL30+, SIN3A-, RPL18+, RPL34+, PNRC1-, RPL31+, TXNIP-, RPL21+, RPL5+, RPS14+, RPS3A+, RPS23+
+  与观测前 50 重叠 18/20: MALAT1, RPL18, RPL18A, RPL21, RPL30, RPL31, RPL32, RPL34, RPL39, RPL5, RPLP1, RPLP2, RPS14, RPS19, RPS23, RPS27, RPS3A, TXNIP
+
+MEF2A（残差余弦 +0.393）推动最大的 20 个基因:
+  RPL34+, RPL11+, MEF2A-, RPL14+, RPS15+, RPS7+, RPL23A+, RPS3+, RPS15A+, RPL29+, RPS19+, RPL37+, RPS6+, RPL31+, PDE3B-, RPS13+, RPL15+, TMSB10+, TMSB4X+, CD52+
+  与观测前 50 重叠 14/20: RPL11, RPL14, RPL15, RPL23A, RPL29, RPL31, RPL34, RPL37, RPS13, RPS15, RPS19, RPS3, RPS6, RPS7
+
+写入 /home/rstudio/brain/HIAC_v2_output/REBUILD/V4

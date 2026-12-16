@@ -47,9 +47,16 @@ cd /path/to/HIAC_project
 singularity exec --bind "$PWD":/project \
   --env HIAC_REPO=/project/hiac-analysis,HIAC_DATA_ROOT=/project/hiac-data \
   hiac-analysis/containers/hiac.sif \
-  Rscript /project/hiac-analysis/workflow/run_all.R          # or: ... run_all.R figures | tables | scrna | scatac
+  Rscript /project/hiac-analysis/workflow/run_all.R          # or: ... run_all.R preflight | figures | tables | scrna | scatac
 ```
 
-`HIAC_CELLORACLE_PYTHON` is set inside the image, so `scrna/15_celloracle.R` runs its Python step directly. SingleR
-downloads the Monaco reference through ExperimentHub on first use; without network access, copy an ExperimentHub cache
-into the data folder and set `EXPERIMENT_HUB_CACHE` to it.
+`HIAC_CELLORACLE_PYTHON` is set inside the image, so `scrna/15_celloracle.R` runs its Python step directly. Two
+references are downloaded on first use and cached below the home folder (`~/.cache/R`): the Monaco immune reference
+(celldex 1.18, through gypsum) and MSigDB 2026.1 (msigdbr 26.1.0, from Zenodo). `workflow/preflight.R`, which
+`run_all.R` runs first, fetches both and checks the inputs, memory and CellOracle within minutes. Without network
+access, run the preflight once where there is network, copy `~/.cache/R/gypsum` and `~/.cache/R/msigdbr`, and set
+`R_USER_CACHE_DIR` to the folder that holds them.
+
+The full run needs the output of step 1 (`results/scrna/1_v9_reference/`, `results/scatac/1_v9_reference/`), which
+comes with the data because the v9 objects behind step 1 are not distributed; without it, step 5 skips the cell-by-cell
+comparison with v9.

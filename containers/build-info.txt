@@ -1,0 +1,6 @@
+built:   2026-12-16T20:46Z
+builder: apptainer version 1.6.0
+flags:   --fakeroot --ignore-subuid (test: --unsquash)
+commit:  1114483
+size:    2.4G
+host:    AppHub JupyterHub server (user namespaces, no newuidmap, no /dev/fuse); image test passed with --unsquash

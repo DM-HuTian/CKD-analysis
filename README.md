@@ -13,7 +13,7 @@ a separate protected folder (`hiac-data/`) that is never committed; a pre-commit
 |---|---|
 | 1. Data organization: standard layout for clinical, scRNA-seq and scATAC-seq data; raw, processed and results separated | Done ([`docs/data_organization.md`](docs/data_organization.md)) |
 | 2. Git repository with scripts, configuration and documentation; clinical data outside Git | Done |
-| 3. Singularity 3.11.3 container: definition file, compiled image, checksum | Definition and build script in [`containers/`](containers/); image built on the analysis server |
+| 3. Singularity 3.11.3 container: definition file, compiled image, checksum | Done: definition and build script in [`containers/`](containers/); image `hiac.sif` (2.4 GB, built 16 Dec 2026 with Apptainer 1.6.0, whose SIF images run under Singularity 3.11.3; distributed separately) with its checksum in [`containers/SHA256SUMS`](containers/SHA256SUMS) and build record in [`containers/build-info.txt`](containers/build-info.txt) |
 | 4. README with execution instructions; automated workflow reproducing all figures and tables; figure-to-script traceability | Done: [`workflow/run_all.R`](workflow/), [`scripts/README.md`](scripts/README.md), [`docs/manuscript_items.md`](docs/manuscript_items.md) |
 
 All figures, supplementary figures, supplementary tables and supplementary notes of manuscript v9 are produced by the

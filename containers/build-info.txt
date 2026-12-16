@@ -4,3 +4,4 @@ flags:   --fakeroot --ignore-subuid (test: --unsquash)
 commit:  1114483
 size:    2.4G
 host:    AppHub JupyterHub server (user namespaces, no newuidmap, no /dev/fuse); image test passed with --unsquash
+tested:  2026-12-17, SingularityCE 3.11.3 (singularity-ce_3.11.3-jammy, Ubuntu 22.04 under WSL2): checksum matches, singularity test passed

@@ -22,6 +22,9 @@ From: rocker/r-ver:4.5.1
     export LC_ALL=C.UTF-8 LANG=C.UTF-8
     export HIAC_CELLORACLE_PYTHON=/opt/celloracle/bin/python
     export OMP_NUM_THREADS=1
+    # The image is read-only at run time: numba (used by CellOracle through numpy_groupies) and matplotlib keep their
+    # caches in a writable temporary folder instead of next to the installed packages.
+    export NUMBA_CACHE_DIR=${TMPDIR:-/tmp}/numba_cache MPLCONFIGDIR=${TMPDIR:-/tmp}/matplotlib
 
 %post
     set -e

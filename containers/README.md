@@ -33,8 +33,11 @@ Singularity 3.11.3:
 mamba create -y -p /tmp/apptainer -c conda-forge apptainer squashfs-tools
 export PATH=/tmp/apptainer/bin:$PATH APPTAINER_TMPDIR=/tmp/apptmp APPTAINER_CACHEDIR=/tmp/appcache
 mkdir -p $APPTAINER_TMPDIR $APPTAINER_CACHEDIR
-SINGULARITY=apptainer BUILD_FLAGS="--fakeroot --ignore-subuid" sh containers/build.sh
+SINGULARITY=apptainer BUILD_FLAGS="--fakeroot --ignore-subuid" TEST_FLAGS=--unsquash sh containers/build.sh
 ```
+
+Without `/dev/fuse` (as in such containers), an unprivileged Apptainer cannot mount the image; `--unsquash` unpacks it
+to a temporary folder first, for the test and for every run (`apptainer exec --unsquash ...`).
 
 `containers/build-info.txt` records the builder and its version, the flags, the commit and the image size. The build compiles Bioconductor packages from source and takes a few hours. Afterwards
 `r-packages-installed.tsv` inside the image (`/opt/hiac/`) lists the installed version of every package next to the

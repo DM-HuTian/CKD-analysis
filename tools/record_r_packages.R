@@ -7,7 +7,8 @@ txt <- unlist(lapply(si, readLines))
 txt <- txt[cumsum(grepl("attached|loaded via a namespace", txt)) > 0]
 pk <- unique(sub("_[0-9][0-9.-]*$", "", unlist(regmatches(txt, gregexpr("[A-Za-z][A-Za-z0-9.]*_[0-9][0-9.-]*", txt)))))
 base <- rownames(installed.packages(priority = "base"))
-pk <- sort(setdiff(pk, base))
+# openxlsx writes the workbooks of the figure and table scripts, which save no sessionInfo
+pk <- sort(union(setdiff(pk, base), "openxlsx"))
 f <- c("Package", "Version", "Repository", "biocViews", "RemoteType", "RemoteUsername", "RemoteRepo", "RemoteRef", "RemoteSha")
 d <- do.call(rbind, lapply(pk, function(p) {
   x <- tryCatch(packageDescription(p, fields = f), error = function(e) NULL)

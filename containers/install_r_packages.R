@@ -3,8 +3,13 @@
 # Order: Bioconductor 3.21 packages, CRAN packages (Posit Package Manager snapshot, then the exact version from the CRAN
 # archive where the snapshot differs), r-universe and GitHub packages at the recorded source. Writes the installed
 # versions next to the recorded ones and stops if a package is missing.
+# The snapshot is the date whose CRAN versions are closest to the recorded ones: on 2026-05-06, 13 of the 218 recorded
+# CRAN packages differ and all of them are newer on the analysis computer, so they are only upgraded. A later snapshot
+# installs newer versions that then have to be downgraded after the packages depending on them were built (with the
+# 2026-12-10 snapshot, 82 downgrades, among them S7 1.0.1 to 0.2.2 after ggplot2 had been built). The packages that
+# differ are installed in dependency order (a package after the packages it needs).
 args <- commandArgs(trailingOnly = TRUE); tsv <- args[1]; out <- args[2]
-SNAPSHOT <- Sys.getenv("HIAC_CRAN_SNAPSHOT", "2026-12-10")
+SNAPSHOT <- Sys.getenv("HIAC_CRAN_SNAPSHOT", "2026-05-06")
 cran <- sprintf("https://packagemanager.posit.co/cran/__linux__/noble/%s", SNAPSHOT)
 options(repos = c(CRAN = cran), Ncpus = max(1L, parallel::detectCores() - 1L),
         HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(), paste(getRversion(), R.version$platform, R.version$arch, R.version$os)))
@@ -17,8 +22,22 @@ bioc <- p$Package[p$source == "bioc"]
 BiocManager::install(bioc, ask = FALSE, update = FALSE, version = "3.21")
 cr <- p[p$source == "cran", ]
 install.packages(setdiff(cr$Package, rownames(installed.packages())))
-for (i in which(have(cr$Package) != cr$Version | is.na(have(cr$Package))))
-  remotes::install_version(cr$Package[i], cr$Version[i], repos = "https://cloud.r-project.org", upgrade = "never", dependencies = FALSE)
+fix <- cr$Package[is.na(have(cr$Package)) | have(cr$Package) != cr$Version]
+if (length(fix)) {
+  dep <- tools::package_dependencies(fix, db = available.packages(repos = "https://cloud.r-project.org"),
+                                     which = c("Depends", "Imports", "LinkingTo"), recursive = TRUE)
+  ord <- character()
+  while (length(ord) < length(fix)) {
+    left <- setdiff(fix, ord)
+    nxt <- left[vapply(left, function(f) all(intersect(dep[[f]], fix) %in% ord), TRUE)]
+    if (!length(nxt)) stop("dependency cycle among: ", paste(left, collapse = ", "))
+    ord <- c(ord, nxt)
+  }
+  cat("installing at the recorded version, in dependency order:", ord, "\n")
+  # dependencies that are not installed yet come from CRAN; installed ones are left as they are
+  for (f in ord) remotes::install_version(f, cr$Version[match(f, cr$Package)], repos = "https://cloud.r-project.org",
+                                          upgrade = "never", dependencies = c("Depends", "Imports", "LinkingTo"))
+}
 for (i in which(p$source == "runiverse")) install.packages(p$Package[i], repos = c(p$github[i], cran))
 # GitHub packages at the recorded commit, from the source archive of that commit. remotes::install_github would call
 # the GitHub API, whose anonymous limit (60 requests per hour) is often used up on shared servers. Dependencies were

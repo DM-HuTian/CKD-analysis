@@ -15,6 +15,7 @@ From: rocker/r-ver:4.5.1
 
 %files
     containers/install_r_packages.R /opt/hiac/install_r_packages.R
+    containers/test_r.R /opt/hiac/test_r.R
     containers/r-packages.tsv /opt/hiac/r-packages.tsv
     envs/celloracle.txt /opt/hiac/celloracle.txt
 
@@ -63,7 +64,7 @@ From: rocker/r-ver:4.5.1
     /usr/local/bin/micromamba clean -a -y
 
 %test
-    Rscript -e 'for (p in c("Seurat", "Signac", "DESeq2", "CellChat", "glmmTMB", "fgsea", "decoupleR")) library(p, character.only = TRUE); cat("R packages OK\n")'
+    Rscript /opt/hiac/test_r.R
     /opt/celloracle/bin/python -c "import celloracle"
 
 %help

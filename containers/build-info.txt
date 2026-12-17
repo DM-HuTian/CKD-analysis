@@ -1,7 +1,9 @@
-built:   2026-12-16T20:46Z
+built:   2026-12-17T10:18Z
 builder: apptainer version 1.6.0
 flags:   --fakeroot --ignore-subuid (test: --unsquash)
-commit:  1114483
-size:    2.4G
+commit:  5af3221
+size:    2.3G
 host:    AppHub JupyterHub server (user namespaces, no newuidmap, no /dev/fuse); image test passed with --unsquash
-tested:  2026-12-17, SingularityCE 3.11.3 (singularity-ce_3.11.3-jammy, Ubuntu 22.04 under WSL2): checksum matches, singularity test passed
+packages: 282 R packages recorded, 282 installed at the recorded version
+replaces: image of 2026-12-16 (sha256 76c8c678...): ggplot2 had been built against S7 1.0.1 before S7 was downgraded
+          to 0.2.2, so drawing panels failed (step 4)

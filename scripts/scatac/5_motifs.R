@@ -24,7 +24,7 @@ if (!panels_only()) {
     a <- AddMotifs(a, genome = hg38, pfm = pfm)
     saveRDS(a, f_obj)
   }
-  if (!"chromvar" %in% Assays(a)) {
+  if (!"chromvar" %in% SeuratObject::Assays(a)) {
     BiocParallel::register(BiocParallel::SerialParam())
     pk <- granges(a[["ATAC"]]); cnt <- GetAssayData(a, assay = "ATAC", layer = "counts")
     keep <- as.character(GenomicRanges::seqnames(pk)) %in% paste0("chr", c(1:22, "X", "Y")) & Matrix::rowSums(cnt) > 0

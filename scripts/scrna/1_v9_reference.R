@@ -18,7 +18,7 @@ md <- obj@meta.data[, tolower(colnames(obj@meta.data)) != "birth"]   # never exp
 # Processing record
 sink(file.path(d[["res"]], "object_report.txt"), split = TRUE)
 cat("SeuratObject", as.character(obj@version), "|", ncol(obj), "cells |", nrow(obj), "genes | assays:",
-    paste(Assays(obj), collapse = ", "), "\n")
+    paste(SeuratObject::Assays(obj), collapse = ", "), "\n")
 for (cm in obj@commands) {
   cat("\n--", cm@name, format(cm@time.stamp), "\n")
   for (n in names(cm@params)) if (length(cm@params[[n]]) %in% 1:15) cat("   ", n, "=", fmt(cm@params[[n]]), "\n")

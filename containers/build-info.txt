@@ -7,3 +7,5 @@ host:    AppHub JupyterHub server (user namespaces, no newuidmap, no /dev/fuse);
 packages: 282 R packages recorded, 282 installed at the recorded version
 replaces: image of 2026-12-16 (sha256 76c8c678...): ggplot2 had been built against S7 1.0.1 before S7 was downgraded
           to 0.2.2, so drawing panels failed (step 4)
+tested:  2026-12-18, SingularityCE 3.11.3 (singularity-ce_3.11.3-jammy, Ubuntu 22.04 under WSL2): checksum matches,
+         singularity test passed (R packages OK, ggplot2 OK, CellOracle imports)

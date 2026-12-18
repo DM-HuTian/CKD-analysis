@@ -8,7 +8,7 @@ Analysis environment as a Singularity image (version 3.11.3).
 | `r-packages.tsv` | Every R package the analysis loads, with the version and source used to produce the results (written by `tools/record_r_packages.R`) |
 | `install_r_packages.R` | Installs `r-packages.tsv` at those versions during the build (Bioconductor 3.21, CRAN snapshot, r-universe, GitHub) |
 | `build.sh` | Builds `hiac.sif`, runs its tests and writes `SHA256SUMS` |
-| `SHA256SUMS` | Checksum of the compiled image (the image itself is distributed separately through Google Drive, not through Git) |
+| `SHA256SUMS` | Checksum of the compiled image (the image itself is distributed separately, not through Git: [Google Drive](https://drive.google.com/file/d/12uk27LJ6jp-idOMc32RX27q_y_b5RogD/view?usp=drive_link)) |
 | `build-info.txt` | Builder, version, flags, commit and image size of that build |
 
 The image holds the software only. Code and data stay outside and are bound at run time, so the image does not need

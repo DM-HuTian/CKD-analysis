@@ -13,7 +13,7 @@ a separate protected folder (`hiac-data/`) that is never committed; a pre-commit
 |---|---|
 | 1. Data organization: standard layout for clinical, scRNA-seq and scATAC-seq data; raw, processed and results separated | Done ([`docs/data_organization.md`](docs/data_organization.md)) |
 | 2. Git repository with scripts, configuration and documentation; clinical data outside Git | Done |
-| 3. Singularity 3.11.3 container: definition file, compiled image, checksum | Done: definition and build script in [`containers/`](containers/); image `hiac.sif` (2.3 GB, built 17 Dec 2026 with Apptainer 1.6.0; all 282 R packages at the recorded versions; the image test loads the main packages and draws plots; `singularity test` passed under SingularityCE 3.11.3 on 18 Dec 2026; distributed separately through Google Drive, link from the authors) with its checksum in [`containers/SHA256SUMS`](containers/SHA256SUMS) and build record in [`containers/build-info.txt`](containers/build-info.txt) |
+| 3. Singularity 3.11.3 container: definition file, compiled image, checksum | Done: definition and build script in [`containers/`](containers/); image `hiac.sif` (2.3 GB, built 17 Dec 2026 with Apptainer 1.6.0; all 282 R packages at the recorded versions; the image test loads the main packages and draws plots; `singularity test` passed under SingularityCE 3.11.3 on 18 Dec 2026; distributed separately: [download from Google Drive](https://drive.google.com/file/d/12uk27LJ6jp-idOMc32RX27q_y_b5RogD/view?usp=drive_link)) with its checksum in [`containers/SHA256SUMS`](containers/SHA256SUMS) and build record in [`containers/build-info.txt`](containers/build-info.txt) |
 | 4. README with execution instructions; automated workflow reproducing all figures and tables; figure-to-script traceability | Done: [`workflow/run_all.R`](workflow/), [`scripts/README.md`](scripts/README.md), [`docs/manuscript_items.md`](docs/manuscript_items.md); complete run in the container compared with the analysis computer: [`docs/reproducibility_check.md`](docs/reproducibility_check.md) |
 
 All figures, supplementary figures, supplementary tables and supplementary notes of manuscript v9 are produced by the
@@ -69,7 +69,7 @@ singularity exec --bind "$PWD":/project \
   container/hiac.sif Rscript /project/hiac-analysis/workflow/run_all.R
 ```
 
-`container/hiac.sif` is the downloaded image (check it first: `cd container && sha256sum -c SHA256SUMS`, with
+`container/hiac.sif` is the image downloaded from [Google Drive](https://drive.google.com/file/d/12uk27LJ6jp-idOMc32RX27q_y_b5RogD/view?usp=drive_link) (2.3 GB; check it first: `cd container && sha256sum -c SHA256SUMS`, with
 `SHA256SUMS` copied from `hiac-analysis/containers/`); an image built with `containers/build.sh` is at
 `hiac-analysis/containers/hiac.sif` instead.
 

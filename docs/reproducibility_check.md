@@ -8,6 +8,8 @@ step 5 after the fix in a9d2682.
 
 **Comparison** with the results of the analysis computer (macOS, 10–16 Dec 2026), table by table with
 `tools/compare_results.py` (figures and R objects are not compared; their bytes depend on the platform).
+The container's results and the full report are kept in `hiac-data/results/verification/container_run_2026-12-17/`
+(`results/`, `compare_report.tsv`).
 
 | Result | Analysis computer | Container |
 |---|---|---|

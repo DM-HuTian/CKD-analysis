@@ -10,7 +10,7 @@ be traced to the code that produced it. Only code and notes were copied (`.R`, `
 | `singcell_HIAC_pipeline/` | `singcell/HIAC_pipeline/` | 43 | Immune-ageing clock application, metadata and SingleR annotation helpers, downstream analyses (pathways, TF activity, senescence, CellChat), figure assembly, server instructions. |
 | `singcell_HIAC_v2/` | `singcell/HIAC_v2/` | 24 | Second version of the overview, composition, scATAC (chromVAR, motifs, DAR, footprints, links) and RNA (TF activity, pseudobulk DEG) analyses. |
 | `CKD-SINGLECELL/` | `Desktop/CKD-SINGLECELL/` | 3 | Charlson comorbidity index and hUSI senescence scoring. |
-| `clinical/` | Clinical analysis workspace (cloud), November–December 2026 | 83 | Extraction and checking of the MV-FIT export, data-dictionary checks, baseline and outcome tables, immune × clinical models, supplementary clinical figures, verification scripts. Paths point to the workspace where they were run. |
+| `clinical/` | Clinical analysis workspace (cloud), November–December 2026 | 85 | Extraction and checking of the MV-FIT export, data-dictionary checks, baseline and outcome tables, immune × clinical models, supplementary clinical figures, verification scripts. Paths point to the workspace where they were run. `ms/scripts/29_table1_smd_cells_2026-12-17.py` (the code cells that computed Table 1 and Supplementary Table 15 of 17 Dec 2026, in order) and `30_make_table_docx.js` (their Word layout) were added on 18 Dec 2026. |
 
 Not copied because they contain participant or library identifiers (their logic will be
 rewritten to read identifiers from `hiac-data/metadata/samples.tsv` at run time):

@@ -13,7 +13,7 @@ a separate protected folder (`hiac-data/`) that is never committed; a pre-commit
 |---|---|
 | 1. Data organization: standard layout for clinical, scRNA-seq and scATAC-seq data; raw, processed and results separated | Done ([`docs/data_organization.md`](docs/data_organization.md)) |
 | 2. Git repository with scripts, configuration and documentation; clinical data outside Git | Done |
-| 3. Singularity 3.11.3 container: definition file, compiled image, checksum | Done: definition and build script in [`containers/`](containers/); image `hiac.sif` (2.3 GB, built 17 Dec 2026 with Apptainer 1.6.0; all 282 R packages at the recorded versions; the image test loads the main packages and draws plots; `singularity test` passed under SingularityCE 3.11.3 on 18 Dec 2026; distributed separately) with its checksum in [`containers/SHA256SUMS`](containers/SHA256SUMS) and build record in [`containers/build-info.txt`](containers/build-info.txt) |
+| 3. Singularity 3.11.3 container: definition file, compiled image, checksum | Done: definition and build script in [`containers/`](containers/); image `hiac.sif` (2.3 GB, built 17 Dec 2026 with Apptainer 1.6.0; all 282 R packages at the recorded versions; the image test loads the main packages and draws plots; `singularity test` passed under SingularityCE 3.11.3 on 18 Dec 2026; distributed separately through Google Drive, link from the authors) with its checksum in [`containers/SHA256SUMS`](containers/SHA256SUMS) and build record in [`containers/build-info.txt`](containers/build-info.txt) |
 | 4. README with execution instructions; automated workflow reproducing all figures and tables; figure-to-script traceability | Done: [`workflow/run_all.R`](workflow/), [`scripts/README.md`](scripts/README.md), [`docs/manuscript_items.md`](docs/manuscript_items.md); complete run in the container compared with the analysis computer: [`docs/reproducibility_check.md`](docs/reproducibility_check.md) |
 
 All figures, supplementary figures, supplementary tables and supplementary notes of manuscript v9 are produced by the
@@ -35,12 +35,14 @@ HIAC_project/
 │   ├── docs/                      # data organization, data protection, manuscript items
 │   ├── tools/                     # identifier check, raw-data manifests, package recorder
 │   └── legacy/                    # scripts as they were before this repository (read-only)
-└── hiac-data/                     # protected data, NOT in Git
-    ├── metadata/                  # samples.tsv (identifier -> donor label), frozen v9 cell sets, sensitive_ids.txt
-    ├── raw/                       # data as received (read-only, SHA-256 manifests): clinical/, scrna/, scatac/
-    ├── reference/                 # external reference files, with sources and checksums in VERSIONS.tsv
-    ├── processed/                 # objects written by the workflow
-    └── results/                   # tables, panels, source data, figures and supplementary tables
+├── hiac-data/                     # protected data, NOT in Git
+│   ├── metadata/                  # samples.tsv (identifier -> donor label), frozen v9 cell sets, sensitive_ids.txt
+│   ├── raw/                       # data as received (read-only, SHA-256 manifests): clinical/, scrna/, scatac/
+│   ├── reference/                 # external reference files, with sources and checksums in VERSIONS.tsv
+│   ├── processed/                 # objects written by the workflow; per-donor clinical tables
+│   ├── results/                   # tables, panels, source data, figures, clinical tables, verification runs
+│   └── archive/                   # transfers, backups and superseded versions (not read by the code)
+└── container/                     # hiac.sif (downloaded or built), SHA256SUMS, build-info.txt
 ```
 
 ## Setup
@@ -64,8 +66,12 @@ both.
 cd HIAC_project
 singularity exec --bind "$PWD":/project \
   --env HIAC_REPO=/project/hiac-analysis,HIAC_DATA_ROOT=/project/hiac-data \
-  hiac-analysis/containers/hiac.sif Rscript /project/hiac-analysis/workflow/run_all.R
+  container/hiac.sif Rscript /project/hiac-analysis/workflow/run_all.R
 ```
+
+`container/hiac.sif` is the downloaded image (check it first: `cd container && sha256sum -c SHA256SUMS`, with
+`SHA256SUMS` copied from `hiac-analysis/containers/`); an image built with `containers/build.sh` is at
+`hiac-analysis/containers/hiac.sif` instead.
 
 **In R** (for example RStudio), from the repository folder:
 
@@ -91,6 +97,11 @@ CellOracle environment, `scrna/15_celloracle.R` exports its input and prints the
 | `figures/main/`, `figures/supplementary/` | Figures 1–5, Supplementary Figures 1–9 and Note figures (PDF and PNG, 183 mm wide) |
 | `tables/supplementary/` | Supplementary Tables 1–13 and Note data (`.xlsx`, first sheet lists the contents) |
 | `source_data/` | Data behind each panel (CSV) and one Source Data workbook per figure (`workbooks/`) |
+
+Clinical results (Table 1, Supplementary Table 15, Table 2, Supplementary Figures 12–14, Supplementary Table 16 and
+exploratory clinical analyses) are in `results/clinical/`, made by the scripts in `legacy/clinical/`; the folder's
+README maps each result to its scripts. `results/verification/` holds the complete run in the container and its
+comparison.
 
 Which script produces which panel and table: [`docs/manuscript_items.md`](docs/manuscript_items.md) and
 [`scripts/README.md`](scripts/README.md).

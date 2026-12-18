@@ -14,41 +14,60 @@ without changing any script.
 ## hiac-data layout
 
 ```
-hiac-data/
-├── README.md
-├── metadata/
-│   ├── samples.tsv           # donor label, group, scRNA/scATAC library identifiers
-│   └── sensitive_ids.txt     # identifiers the Git safety check must refuse
-├── raw/                      # data exactly as received; read-only; one MANIFEST.sha256 per modality
-│   ├── clinical/
-│   │   ├── filtered_patients.csv          # MV-FIT export (12 participants, all modules)
-│   │   ├── clinical_date.xlsx             # short participant table (identifiers, group, mGFR)
-│   │   ├── data_dictionary/               # MV-FIT data dictionaries (CC BY-NC-ND 4.0)
-│   │   └── MANIFEST.sha256
-│   ├── scrna/
-│   │   ├── <library>/                     # filtered count matrix per library, as delivered
-│   │   ├── _platform_reports/             # CeleScope run reports (Singleron libraries)
-│   │   ├── _source_manifests/             # checksums written on the server before transfer
-│   │   └── MANIFEST.sha256
-│   └── scatac/
-│       ├── <library>/                     # Cell Ranger ATAC output per library
-│       └── MANIFEST.sha256
-├── reference/                # genome annotation, motif databases, SingleR references,
-│                             # regulatory networks, gene sets; VERSIONS.tsv records source and date
-├── processed/                # derived by the workflow; can be deleted and regenerated
-│   ├── clinical/             # cleaned per-donor tables (donor labels only)
-│   ├── scrna/                # QC-filtered and annotated objects, pseudobulk matrices
-│   └── scatac/               # Signac objects, peak matrices, label transfer
-└── results/                  # derived by the workflow; can be deleted and regenerated
-    ├── clinical/  scrna/  scatac/     # model outputs, test results, intermediate tables
-    ├── figures/main/  figures/supplementary/
-    ├── tables/main/   tables/supplementary/
-    ├── source_data/                   # per-panel source data for the journal
-    ├── logs/                          # run logs and R/Python session information
-    └── provenance/                    # one record per figure or table: script, commit, inputs, checksums
+HIAC_project/
+├── hiac-analysis/            # this repository
+├── container/                # hiac.sif, SHA256SUMS, build-info.txt (image shared through Google Drive)
+└── hiac-data/
+    ├── README.md
+    ├── metadata/             # restricted
+    │   ├── samples.tsv                    # donor label, group, scRNA/scATAC library identifiers
+    │   ├── donor_clinical.tsv             # group and mGFR per donor label (read by the workflow)
+    │   ├── scrna_v9_cells.tsv.gz, scatac_v9_cells.tsv.gz   # frozen v9 cell sets and labels
+    │   ├── sensitive_ids.txt              # identifiers the Git safety check must refuse
+    │   └── clinical_with_identifiers/     # derived clinical check files and notes that contain identifiers
+    ├── raw/                  # data exactly as received; read-only; one MANIFEST.sha256 per modality
+    │   ├── clinical/
+    │   │   ├── filtered_patients.csv          # MV-FIT export (12 participants, all modules)
+    │   │   ├── clinical_date.xlsx             # short participant table (identifiers, group, mGFR)
+    │   │   ├── data_dictionary/               # MV-FIT data dictionaries (CC BY-NC-ND 4.0)
+    │   │   └── MANIFEST.sha256
+    │   ├── scrna/
+    │   │   ├── <library>/                     # filtered count matrix per library, as delivered
+    │   │   ├── _platform_reports/             # CeleScope run reports (Singleron libraries)
+    │   │   ├── _source_manifests/             # checksums written on the server before transfer
+    │   │   └── MANIFEST.sha256
+    │   └── scatac/
+    │       ├── <library>/                     # Cell Ranger ATAC output per library
+    │       └── MANIFEST.sha256
+    ├── reference/            # genome annotation, motif databases, SingleR references, regulatory networks,
+    │                         # gene sets, v9 outputs for comparison; VERSIONS.tsv records source and date
+    ├── processed/
+    │   ├── clinical/         # per-donor analysis tables (donor labels only): controlled-access table and
+    │   │                     # dictionary, baseline workbook, frailty items, function and GFR per donor
+    │   ├── scrna/            # QC-filtered and annotated objects, pseudobulk matrices (workflow)
+    │   ├── scatac/           # Signac objects, peak matrices, label transfer (workflow)
+    │   └── integration/
+    ├── results/
+    │   ├── scrna/  scatac/  integration/  # step outputs: model results, test results, sessionInfo (workflow)
+    │   ├── panels/                        # every panel as PDF and .rds
+    │   ├── figures/main/  figures/supplementary/
+    │   ├── tables/supplementary/
+    │   ├── source_data/                   # per-panel source data for the journal
+    │   ├── clinical/                      # Table 1, Supp. Table 15, Table 2, Supp. Figs 12–14, Supp. Table 16,
+    │   │                                  # exploratory clinical analyses; one dated folder each (README maps scripts)
+    │   ├── verification/                  # complete run in the container (17 Dec 2026) and its comparison
+    │   ├── logs/                          # run logs
+    │   └── provenance/
+    ├── archive/              # not read by the code: transfer archives, backups, superseded clinical
+    │                         # versions, October 2026 work; moves_2026-12-18.tsv lists old and new paths
+    └── tmp/                  # scratch
 ```
 
-## Raw data currently in place (10 December 2026)
+The workflow writes `processed/{scrna,scatac,integration}` and `results/` (except `clinical/` and `verification/`)
+and can regenerate them. The clinical tables and results were made by the scripts in `legacy/clinical/` (inputs:
+`raw/clinical/`; identifiers are replaced by donor labels before anything is written outside `metadata/`).
+
+## Raw data currently in place (checked 18 December 2026)
 
 | Modality | Content | Files | Status |
 |---|---|---|---|

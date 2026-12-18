@@ -8,7 +8,7 @@ Analysis environment as a Singularity image (version 3.11.3).
 | `r-packages.tsv` | Every R package the analysis loads, with the version and source used to produce the results (written by `tools/record_r_packages.R`) |
 | `install_r_packages.R` | Installs `r-packages.tsv` at those versions during the build (Bioconductor 3.21, CRAN snapshot, r-universe, GitHub) |
 | `build.sh` | Builds `hiac.sif`, runs its tests and writes `SHA256SUMS` |
-| `SHA256SUMS` | Checksum of the compiled image (the image itself is distributed separately, not through Git) |
+| `SHA256SUMS` | Checksum of the compiled image (the image itself is distributed separately through Google Drive, not through Git) |
 | `build-info.txt` | Builder, version, flags, commit and image size of that build |
 
 The image holds the software only. Code and data stay outside and are bound at run time, so the image does not need
@@ -49,11 +49,12 @@ recorded one; the build stops if a package cannot be installed.
 cd /path/to/HIAC_project
 singularity exec --bind "$PWD":/project \
   --env HIAC_REPO=/project/hiac-analysis,HIAC_DATA_ROOT=/project/hiac-data \
-  hiac-analysis/containers/hiac.sif \
+  container/hiac.sif \
   Rscript /project/hiac-analysis/workflow/run_all.R          # or: ... run_all.R preflight | figures | tables | scrna | scatac
 ```
 
-`HIAC_CELLORACLE_PYTHON` is set inside the image, so `scrna/15_celloracle.R` runs its Python step directly. Two
+`container/hiac.sif` is the downloaded image placed next to `hiac-analysis/` and `hiac-data/` (an image built with
+`build.sh` is `hiac-analysis/containers/hiac.sif`). `HIAC_CELLORACLE_PYTHON` is set inside the image, so `scrna/15_celloracle.R` runs its Python step directly. Two
 references are downloaded on first use and cached below the home folder (`~/.cache/R`): the Monaco immune reference
 (celldex 1.18, through gypsum) and MSigDB 2026.1 (msigdbr 26.1.0, from Zenodo). `workflow/preflight.R`, which
 `run_all.R` runs first, fetches both and checks the inputs, memory and CellOracle within minutes. Without network
